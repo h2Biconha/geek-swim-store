@@ -1,0 +1,77 @@
+/* React Bits + GSAP / zoom and physical feedback. No continuous animation. */
+.gallery-main > .gallery-study,
+.gallery-main > .gallery-macro,
+.gallery-main > .gallery-unboxing {
+  transform-origin: var(--zoom-origin-x, 50%) var(--zoom-origin-y, 50%);
+  transition: transform 650ms var(--gs-ease), transform-origin 180ms ease;
+}
+.gs-campaign-artwork .gs-hero-garment .product-visual { transition: transform 800ms var(--gs-ease); }
+.gs-portal-visual .product-visual { transition: transform 650ms var(--gs-ease); }
+.gs-portal h3 > svg { transition: transform 260ms var(--gs-ease), color 160ms ease, background-color 160ms ease; }
+.product-card-link .product-visual { transition: transform 650ms var(--gs-ease); }
+
+:root { --product-photo-background: #EAE3D6; }
+.visible-size-options[data-option-axis=number]{margin-top:20px}
+.visible-size-options[data-option-axis=color] .visible-size-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.visible-size-options[data-option-axis=number] .visible-size-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product-art:has(> .catalog-photo),
+.gallery-main:has(.catalog-photo),
+.gallery-thumbnails > button:has(.catalog-photo),
+.gallery-study:has(> .catalog-photo) { background: var(--product-photo-background); }
+.gallery-zoom { width: min(1000px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; }
+.product-zoom { min-width: 0; }
+.product-zoom-viewport {
+  position: relative; height: min(64dvh, calc(100dvh - 320px)); min-height: 180px;
+  overflow: hidden; background: var(--product-photo-background);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  touch-action: pan-y;
+}
+.product-zoom-viewport[data-zoomed=true] { cursor: grab; touch-action: none; }
+.product-zoom-viewport[data-dragging=true] { cursor: grabbing; }
+.product-zoom-viewport:focus-visible { outline: 3px solid #ff4d00; outline-offset: 3px; }
+.product-zoom-image { width: 100%; height: 100%; user-select: none; transform-origin: center; }
+.product-zoom-image > .gallery-study,
+.product-zoom-image > .gallery-macro,
+.product-zoom-image > .gallery-unboxing { width: 100%; height: 100%; }
+.product-zoom-image .gallery-study > .product-visual {
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 0; margin: 0; object-fit: contain; pointer-events: none;
+}
+.product-zoom-toolbar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding-block: 16px 8px; }
+.product-zoom-toolbar button { min-width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius); display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #f7f5f0; }
+.product-zoom-toolbar button:disabled { opacity: .4; cursor: not-allowed; }
+.product-zoom-toolbar output { min-width: 58px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.product-zoom-toolbar .zoom-reset { padding-inline: 14px; font-size: 12px; margin-left: 12px; }
+.product-zoom-hint { font-size: 12px; text-align: center; line-height: 1.7; color: var(--muted); margin: 8px 0 16px; }
+.gallery-zoom .gallery-controls { border-top: 1px solid var(--border); padding-top: 16px; justify-content: space-between; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .product-card-link:hover .product-visual,
+  .product-card-link:focus-visible .product-visual { transform: scale(1.085); }
+  .gs-portal:hover .product-visual,
+  .gs-portal:focus-visible .product-visual { transform: scale(1.08) translateY(-3px); }
+  .gs-campaign-artwork:hover .gs-hero-garment .product-visual { transform: scale(1.055); }
+  .gallery-main:hover > .gallery-study,
+  .gallery-main:hover > .gallery-macro,
+  .gallery-main:hover > .gallery-unboxing { transform: scale(1.14); }
+  .gallery-main:focus-visible > .gallery-study,
+  .gallery-main:focus-visible > .gallery-macro,
+  .gallery-main:focus-visible > .gallery-unboxing { transform: scale(1.06); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-zoom-toolbar button:not(:disabled):hover { background: #111; color: #f7f5f0; border-color: #111; }
+}
+@media (max-width: 767px) {
+  .gallery-zoom { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); padding: 18px; }
+  .gallery-zoom .modal-top { top: -18px; }
+  .product-zoom-viewport { height: min(62dvh, calc(100dvh - 320px)); min-height: 160px; }
+  .product-zoom-toolbar { gap: 8px; }
+  .product-zoom-toolbar .zoom-reset { margin-left: 0; }
+  .product-zoom-hint { font-size: 11px; }
+  .gallery-zoom .gallery-controls { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-main > .gallery-study,
+  .gallery-main > .gallery-macro,
+  .gallery-main > .gallery-unboxing { transform: none !important; }
+}

@@ -1,0 +1,17 @@
+.git
+.store
+.env*
+.codex
+.agents
+.aws
+.next
+.next-*
+node_modules
+output
+produtos
+.react-bits-backup
+*.zip
+*.psd
+*.sqlite*
+*.log
+docs

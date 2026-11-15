@@ -6,22 +6,49 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:react-bits:mcp": "node scripts/check-react-bits-mcp.mjs",
+    "admin:provision": "node scripts/provision-admin.mjs",
+    "test:admin": "node scripts/check-admin.mjs",
+    "test:pix": "node scripts/check-pix.mjs",
+    "test:cart": "node scripts/check-cart.mjs",
+    "backup": "node scripts/backup-store.mjs",
+    "backup:check": "node scripts/check-backup.mjs",
+    "test": "node scripts/check-all.mjs",
+    "test:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "jose": "^6.2.17",
     "lucide-react": "^1.72.0",
     "next": "16.4.6",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sharp": "^0.35.5",
+    "stripe": "^23.1.0",
+    "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jsqr": "^1.4.0",
+    "shadcn": "^4.23.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8"
   }
 }

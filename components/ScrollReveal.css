@@ -1,0 +1,9 @@
+.scroll-reveal-text {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.scroll-reveal-word,
+.scroll-reveal-piece {
+  display: inline-block;
+}

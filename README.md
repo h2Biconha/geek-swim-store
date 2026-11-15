@@ -1,31 +1,54 @@
-# geek-swim-store
+# GEEK SWIM
 
-Loja Geek Swim com Next.js App Router, TypeScript, Tailwind CSS, ESLint e lucide-react.
+Loja em Next.js 16.4.6 / React 19.3, com catálogo e contas em SQLite. Drop 01: SOLAR MODE.
 
-## Desenvolvimento
+## Executar
 
-Requer Node.js 20.9 ou superior e npm instalado.
+Node 22.13+ (validado em Node 24). Instale com `npm ci` e execute `npm run dev`.
+O site local abre em http://localhost:3000. Copie `.env.example` para configurar a operação; nunca publique `.env.local` nem `.store`.
 
-```bash
-npm install
-npm run dev
-```
+## Validar
 
-Abra http://localhost:3000.
-
-## Verificação
-
-```bash
+```powershell
 npm run lint
+$env:NEXT_BUILD_DIR = '.next/review'
 npm run build
+npm test
+npm run start
+# Em outro terminal, com o servidor ativo:
+npm run test:site
 ```
 
-## Estrutura
+`npm test` compila um build isolado e reúne sacola, tabelas de medidas, tokens OIDC, contas, fluxo social, Pix, painel e Nova. Os testes de servidor usam bancos temporários e não fazem pagamentos ou login real em provedores. Para iniciar a loja, `NEXT_BUILD_DIR` deve ser o mesmo do build de produção. A suíte geral usa um build próprio e o remove ao terminar. `test:site` é uma checagem HTTP do servidor ativo; para outra porta, configure `SITE_TEST_ORIGIN`.
 
-- `app/`: rotas, layout e estilos globais.
-- `components/`: logo, navbar, footer e cards.
-- `data/`: catálogo de produtos e textos da marca.
-- `context/`: estado do carrinho de compras.
-- `public/images/`: imagens de roupas e produtos.
+## Organização
 
-O alias `@/*` aponta para a raiz do projeto.
+| Pasta | Uso |
+| --- | --- |
+| `app/` | Rotas públicas, APIs, painel e estilos |
+| `components/` | Interface; administração em `components/admin/` |
+| `context/` | Sessão, catálogo e sacola no navegador |
+| `data/` | Tipos, catálogo inicial, coleções e políticas |
+| `lib/` | Lógica compartilhada; acesso privado em `lib/server/` |
+| `scripts/` | Testes, provisionamento e backup |
+| `public/` | Somente arquivos destinados ao acesso público |
+| `docs/` | Documentação atual e técnica; versões anteriores em `docs/historico/` |
+| `produtos/` | Biblioteca criativa e fichas de produto |
+| `output/` | Artes exportadas, prévias e relatórios de trabalho |
+| `.store/` | Bancos, imagens enviadas, configuração privada e backups; fora do Git |
+| `.next/` | Builds e cache regeneráveis; fora do Git |
+
+Os scripts de alterações pontuais já executadas foram arquivados em `output/produto-summer-break/historico/scripts/`. Não são comandos de manutenção: alguns recriam cadastros ou enviam imagens; não devem ser executados novamente sem revisão.
+
+A biblioteca e os arquivos de produção não entram no rastreamento de arquivos do build. Arquivos em `output` não são baixados pelo navegador: os bytes do site dependem dos assets efetivamente referenciados.
+
+## Operação
+
+- Preço, estoque, publicação e imagens são geridos pelo painel `/admin`.
+- Summer Break: R$ 149,90; P, M, G e GG; quatro imagens de apresentação (duas bases e duas com modelo/IA).
+- Preços são revalidados no servidor; o Pix precisa de configuração privada. A confirmação é manual pela equipe.
+- `npm run backup` salva bancos e imagens em `.store/backups`; `npm run backup:check -- CAMINHO` verifica integridade.
+- As pendências comerciais e de hospedagem estão em [STATUS-DO-SITE.md](STATUS-DO-SITE.md).
+- A revisão mais recente está em [docs/REVISAO-SITE.md](docs/REVISAO-SITE.md).
+
+As orientações do Next local ficam em `node_modules/next/dist/docs/`; consulte-as antes de mudar APIs ou estrutura.

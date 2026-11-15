@@ -1,15 +1,64 @@
+import StoreChrome from "@/components/StoreChrome";
+import "./pix.css";
+import { Suspense } from "react";
+import SkipToContent from "@/components/SkipToContent";
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SupportWidget from "@/components/SupportWidget";
+import AnalyticsProvider from "@/components/AnalyticsProvider";
+import { CatalogProvider } from "@/context/CatalogContext";
+import { getCatalogProducts } from "@/lib/server/catalog";
 import "./globals.css";
+import "./responsive.css";
+import "./account.css";
+import "./interactions.css";
+import "./refinement.css";
+import "./effects.css";
+import "./solar-campaign.css";
+
+const displayFont = localFont({
+  src: "../public/fonts/space-grotesk-latin.woff2",
+  weight: "300 700",
+  variable: "--font-display",
+  display: "swap",
+});
+const bodyFont = localFont({
+  src: "../public/fonts/plus-jakarta-sans-latin.woff2",
+  weight: "200 800",
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Geek Swim Store",
-  description: "Loja oficial Geek Swim.",
+  title: "GEEK SWIM — SOLAR MODE & Essenciais",
+  description:
+    "Identidade geek, presença absoluta. Streetwear oversized, objetos de assinatura. Conheça o universo GEEK SWIM.",
+  openGraph: {
+    title: "GEEK SWIM — SOLAR MODE & Essenciais",
+    description: "Vista sua identidade. Ocupe o seu espaço.",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const catalog = await getCatalogProducts();
   return (
-    <html lang="pt-BR" className="h-full antialiased">
-      <body className="min-h-full">{children}</body>
+    <html
+      lang="pt-BR"
+      className={`${displayFont.variable} ${bodyFont.variable}`}
+    >
+      <body>
+        <CatalogProvider products={catalog}><AuthProvider><CartProvider><AnalyticsProvider><SkipToContent/><Suspense fallback={<div className="nav-placeholder"/>}><Navbar/></Suspense>{children}<Suspense fallback={null}><StoreChrome><Footer/><SupportWidget/></StoreChrome></Suspense></AnalyticsProvider></CartProvider></AuthProvider></CatalogProvider>
+      </body>
     </html>
   );
 }

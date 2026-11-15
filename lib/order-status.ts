@@ -1,0 +1,2 @@
+export const orderLabels={request_prepared:"Aguardando pagamento",paid:"Pagamento confirmado",preparing:"Em preparação",shipped:"Enviado",completed:"Concluído",cancelled:"Cancelado",expired:"Reserva expirada"} as const;
+export const orderNext={request_prepared:["paid","cancelled"],paid:["preparing"],preparing:["shipped"],shipped:["completed"],completed:[],cancelled:["paid"],expired:["paid"]} as const;

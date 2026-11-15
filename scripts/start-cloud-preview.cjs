@@ -1,0 +1,2 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+process.loadEnvFile('.env.cloud.local');const{spawn}=require('child_process');const c=spawn(process.execPath,['node_modules/next/dist/bin/next','start','--port','3045'],{stdio:'inherit',windowsHide:true,env:{...process.env,NEXT_BUILD_DIR:process.env.NEXT_BUILD_DIR||'.next/supabase-ready',GEEK_SWIM_SITE_ORIGIN:'http://127.0.0.1:3045',GEEK_SWIM_SECURE_COOKIE:'false'}});c.on('exit',code=>process.exitCode=code);

@@ -1,0 +1,45 @@
+import { clientKey, readBody } from "./request-security";
+import "server-only";
+import { randomBytes,createHash } from "node:crypto";
+import { importPKCS8,SignJWT } from "jose";
+import { NextRequest,NextResponse } from "next/server";
+import { verifyIdentity,type SocialProvider } from "@/lib/oidc";
+import { AccountError,createSession,rateLimit,sessionProfile } from "./accounts";
+import { assertOrigin,requireCustomer,SESSION_COOKIE,sessionCookie } from "./auth-http";
+import { activeLinkSession,consumeOAuthTransaction,createOAuthTransaction,createPendingIdentity,discardPendingIdentity,identityCustomer,linkIdentity } from "./oauth-store";
+
+export const OAUTH_TRANSACTION_COOKIE="gs_oauth_transaction";
+export const OAUTH_PENDING_COOKIE="gs_oauth_pending";
+export function isProvider(value:string):value is SocialProvider{return value==="google"||value==="apple";}
+function origin(){const value=process.env.AUTH_BASE_URL||process.env.GEEK_SWIM_SITE_ORIGIN;if(!value)return null;try{const url=new URL(value);if(url.username||url.password||url.pathname!=="/"||url.search||url.hash)return null;if(url.protocol!=="https:"&&!(url.protocol==="http:"&&["localhost","127.0.0.1"].includes(url.hostname)))return null;return url.origin;}catch{return null;}}
+export function providerAvailability(){const base=origin();const hostname=base?new URL(base).hostname:"";const appleDomain=!!hostname&&hostname!=="localhost"&&!/^\d+\.\d+\.\d+\.\d+$/.test(hostname)&&!hostname.includes(":");return {google:!!(base&&process.env.GOOGLE_CLIENT_ID&&process.env.GOOGLE_CLIENT_SECRET),apple:!!(base?.startsWith("https://")&&appleDomain&&process.env.APPLE_CLIENT_ID&&process.env.APPLE_TEAM_ID&&process.env.APPLE_KEY_ID&&process.env.APPLE_PRIVATE_KEY)};}
+function config(provider:SocialProvider){const base=origin();if(!base||!providerAvailability()[provider])throw new AccountError("Este provedor ainda não está disponível.",503);return {base,clientId:(provider==="google"?process.env.GOOGLE_CLIENT_ID:process.env.APPLE_CLIENT_ID)!,redirectUri:`${base}/api/auth/oauth/${provider}/callback`};}
+function matchesHost(request:NextRequest,base:string){return request.headers.get("host")?.toLowerCase()===new URL(base).host.toLowerCase();}
+function returnUrl(request:NextRequest,resume=false,error?:string){const url=new URL("/conta",origin()||request.nextUrl.origin);if(resume)url.searchParams.set("continuar","reserva");if(error)url.searchParams.set("oauth_error",error);return url;}
+export function clearOAuthCookie(response:NextResponse,request:NextRequest,name:string){response.cookies.set(name,"",{httpOnly:true,secure:request.nextUrl.protocol==="https:"||process.env.GEEK_SWIM_SECURE_COOKIE==="true",sameSite:"lax",path:"/",maxAge:0});}
+export function pendingCookie(response:NextResponse,request:NextRequest,token:string){response.cookies.set(OAUTH_PENDING_COOKIE,token,{httpOnly:true,secure:request.nextUrl.protocol==="https:"||process.env.GEEK_SWIM_SECURE_COOKIE==="true",sameSite:"lax",path:"/",maxAge:900});}
+export async function startOAuth(request:NextRequest,provider:SocialProvider){
+  assertOrigin(request);const resume=request.nextUrl.searchParams.get("continuar")==="reserva";
+  try{const settings=config(provider);if(!matchesHost(request,settings.base))throw new AccountError("Origem inválida.");const linking=request.nextUrl.searchParams.get("mode")==="link";const customer=linking?(await requireCustomer(request)):null;(await rateLimit("oauth-start:"+clientKey(request),30));
+    const nonce=randomBytes(32).toString("base64url"),verifier=randomBytes(48).toString("base64url");const sessionHash=customer?createHash("sha256").update(request.cookies.get(SESSION_COOKIE)!.value).digest("hex"):null;const tx=(await createOAuthTransaction({provider,nonce,verifier,redirectUri:settings.redirectUri,resume,customerId:customer?.id||null,sessionHash}));
+    const url=new URL(provider==="google"?"https://accounts.google.com/o/oauth2/v2/auth":"https://appleid.apple.com/auth/authorize");url.search=new URLSearchParams({client_id:settings.clientId,redirect_uri:settings.redirectUri,response_type:"code",scope:provider==="google"?"openid email profile":"name email",state:tx.state,nonce}).toString();
+    if(provider==="google"){url.searchParams.set("code_challenge",createHash("sha256").update(verifier).digest("base64url"));url.searchParams.set("code_challenge_method","S256");url.searchParams.set("prompt","select_account");}else url.searchParams.set("response_mode","form_post");
+    const response=NextResponse.redirect(url,303);response.headers.set("Cache-Control","no-store");response.cookies.set(OAUTH_TRANSACTION_COOKIE,tx.browser,{httpOnly:true,sameSite:provider==="apple"?"none":"lax",secure:settings.base.startsWith("https://"),path:"/",maxAge:600});return response;
+  }catch{return NextResponse.redirect(returnUrl(request,resume,"unavailable"),303);}
+}
+async function clientSecret(provider:SocialProvider){if(provider==="google")return process.env.GOOGLE_CLIENT_SECRET!;const key=await importPKCS8(process.env.APPLE_PRIVATE_KEY!.replace(/\\n/g,"\n"),"ES256");return new SignJWT({}).setProtectedHeader({alg:"ES256",kid:process.env.APPLE_KEY_ID!}).setIssuer(process.env.APPLE_TEAM_ID!).setSubject(process.env.APPLE_CLIENT_ID!).setAudience("https://appleid.apple.com").setIssuedAt().setExpirationTime("5m").sign(key);}
+export async function finishOAuth(request:NextRequest,provider:SocialProvider){
+  let resume=false;let linking=false;
+  try{const settings=config(provider);if(!matchesHost(request,settings.base))throw new Error("Origin mismatch");if((provider==="apple"&&request.method!=="POST")||(provider==="google"&&request.method!=="GET"))throw new Error("Invalid callback method");
+    if(Number(request.headers.get("content-length")||0)>16384)throw new Error("Callback too large");
+    const params=request.method==="POST"?new URLSearchParams((await readBody(request,16384)).toString("utf8")):request.nextUrl.searchParams;if(params.toString().length>16384)throw new Error("Callback too large");
+    const tx=(await consumeOAuthTransaction(provider,params.get("state")||"",request.cookies.get(OAUTH_TRANSACTION_COOKIE)?.value));resume=tx.resume;linking=!!tx.customerId;if(params.has("error"))throw new Error("Authorization declined");
+    const code=params.get("code");if(!code||code.length>4096)throw new Error("Missing code");const form=new URLSearchParams({client_id:settings.clientId,client_secret:await clientSecret(provider),code,grant_type:"authorization_code",redirect_uri:tx.redirectUri});if(provider==="google")form.set("code_verifier",tx.verifier);
+    const exchanged=await fetch(provider==="google"?"https://oauth2.googleapis.com/token":"https://appleid.apple.com/auth/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:form,cache:"no-store",signal:AbortSignal.timeout(10000)});if(!exchanged.ok)throw new Error("Exchange rejected");const tokens:unknown=await exchanged.json();if(!tokens||typeof tokens!=="object"||!("id_token" in tokens)||typeof tokens.id_token!=="string")throw new Error("Missing identity token");
+    const identity=await verifyIdentity(provider,tokens.id_token,settings.clientId,tx.nonce);if(provider==="apple"&&params.get("user")){try{const details=JSON.parse(params.get("user")!) as {name?:{firstName?:unknown;lastName?:unknown}};identity.name=[details.name?.firstName,details.name?.lastName].filter(value=>typeof value==="string").join(" ").slice(0,100);}catch{/* Name is optional, never used to authenticate. */}}
+    const destination=returnUrl(request,resume);if(linking)destination.searchParams.set("aba","profile");const response=NextResponse.redirect(destination,303);response.headers.set("Cache-Control","no-store");clearOAuthCookie(response,request,OAUTH_TRANSACTION_COOKIE);
+    if(tx.customerId){const current=(await sessionProfile(request.cookies.get(SESSION_COOKIE)?.value));if((current&&current.id!==tx.customerId)||!(await activeLinkSession(tx.customerId,tx.sessionHash))||(provider==="google"&&!current))throw new AccountError("Entre novamente para conectar esta conta.",401);(await linkIdentity(tx.customerId,identity));(await discardPendingIdentity(request.cookies.get(OAUTH_PENDING_COOKIE)?.value));clearOAuthCookie(response,request,OAUTH_PENDING_COOKIE);return response;}
+    const existing=(await identityCustomer(identity));if(existing){destination.searchParams.set("oauth_signed_in","1");response.headers.set("Location",destination.toString());sessionCookie(response,request,(await createSession(existing.id)));return response;}
+    const token=(await createPendingIdentity(identity,resume));pendingCookie(response,request,token);return response;
+  }catch(error){const code=error instanceof AccountError&&error.status===409?"existing_account":"failed";const destination=returnUrl(request,resume,code);if(linking)destination.searchParams.set("aba","profile");const response=NextResponse.redirect(destination,303);clearOAuthCookie(response,request,OAUTH_TRANSACTION_COOKIE);response.headers.set("Cache-Control","no-store");return response;}
+}

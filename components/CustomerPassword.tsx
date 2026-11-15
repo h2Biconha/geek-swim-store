@@ -1,0 +1,10 @@
+"use client";
+import {useAuth} from "@/context/AuthContext";
+import {useRouter} from "next/navigation";
+import {useState,type FormEvent} from "react";
+export default function CustomerPassword(){
+  const router=useRouter(),{refresh}=useAuth();
+  const [busy,setBusy]=useState(false),[error,setError]=useState("");
+  async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();const form=new FormData(event.currentTarget);setError("");if(form.get("newPassword")!==form.get("confirmPassword")){setError("As novas senhas não conferem.");return;}setBusy(true);try{const response=await fetch("/api/account/password",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({currentPassword:form.get("currentPassword"),newPassword:form.get("newPassword")})}),data=await response.json();if(!response.ok)throw new Error(data.error);await refresh();router.replace("/conta?senha=alterada");router.refresh();}catch(e){setError(e instanceof Error?e.message:"Não foi possível trocar a senha.");}finally{setBusy(false);}}
+  return <section className="customer-password"><h3>Segurança da conta</h3><details><summary>Trocar minha senha</summary><form onSubmit={submit} className="account-form"><label>Senha atual<input name="currentPassword" type="password" autoComplete="current-password" required maxLength={128}/></label><label>Nova senha<input name="newPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={128}/></label><label>Confirmar nova senha<input name="confirmPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={128}/></label><p>Use de 12 a 128 caracteres. Após salvar, todas as sessões serão encerradas; entre novamente com a nova senha. Se sua conta utiliza Google ou Apple, a senha é gerenciada pelo provedor.</p>{error&&<p role="alert" className="form-error">{error}</p>}<button className="button button-ink" disabled={busy}>{busy?"Salvando…":"Trocar senha e entrar novamente"}</button></form></details></section>;
+}
