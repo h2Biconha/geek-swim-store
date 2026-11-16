@@ -49,7 +49,10 @@ export async function transitionOrder(db:StoreDatabase,id:string,status:OrderSta
       const quote=(await db.prepare("SELECT payload FROM pix_quotes WHERE reservation_id=?").get(id));
       if(!quote)throw new AccountError("Defina o total antes de confirmar o pagamento.");
     }
-    if(status==="cancelled"||status==="expired")(await releaseStock(db,alias,id));
+    if(status==="cancelled"||status==="expired"){
+      await (await import("./stripe-payments")).closeStripeBeforeRelease(id);
+      await releaseStock(db,alias,id);
+    }
     order.status=status;order.updatedAt=new Date().toISOString();
     if(status==="paid")order.paidAt=order.updatedAt;
     (await db.prepare("UPDATE reservations SET payload=? WHERE id=?").run(JSON.stringify(order),id));
@@ -61,6 +64,6 @@ export async function expireOrders(db:StoreDatabase){
   (await inventoryAlias(db));
   for(const row of (await db.prepare("SELECT id,payload FROM reservations WHERE json_extract(payload,'$.status')='request_prepared' AND json_extract(payload,'$.expiresAt')<? ORDER BY created_at LIMIT 200").all(new Date().toISOString()))){
     const order=JSON.parse(String(row.payload)) as LocalReservation;
-    if(order.status==="request_prepared"&&order.expiresAt&&Date.parse(order.expiresAt)<Date.now())(await transitionOrder(db,String(row.id),"expired","system:expiry"));
+    if(order.status==="request_prepared"&&order.expiresAt&&Date.parse(order.expiresAt)<Date.now())try{await transitionOrder(db,String(row.id),"expired","system:expiry");}catch(error){if(!(error instanceof AccountError&&error.status===409))throw error;}
   }
 }

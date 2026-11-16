@@ -10,7 +10,7 @@ export async function customerQuote(reservationId:string,customerId:string):Prom
   if(!orderRow)throw new AccountError("Pedido não encontrado.",404);
   const order=JSON.parse(String(orderRow.payload));if(["cancelled","expired","paid","preparing","shipped","completed"].includes(order.status))throw new AccountError(["cancelled","expired"].includes(order.status)?"Este pedido foi cancelado ou expirou. Se já pagou, fale com o atendimento antes de tentar novamente.":"Pagamento já confirmado. Não pague novamente; acompanhe seu pedido na conta.",410);
   const row=(await (await db()).prepare("SELECT payload FROM pix_quotes WHERE reservation_id=? AND customer_id=?").get(reservationId,customerId));
-  if(!row)throw new AccountError(process.env.GEEK_SWIM_FREE_SHIPPING==="true"?"O Pix aguarda a definição do preço de todos os produtos no atendimento.":"O Pix aguarda a confirmação do frete. O QR aparecerá aqui assim que for liberado.",409);
+  if(!row)throw new AccountError("O pagamento aguarda a confirmação dos preços, disponibilidade e frete pelo atendimento.",409);
   return JSON.parse(String(row.payload));
 }
 export async function autoReleaseFreeShipping(reservation:LocalReservation,customerId:string){
@@ -29,6 +29,7 @@ export async function releasePixQuote(id:unknown,shipping:unknown,adminId:string
     const row=(await database.prepare("SELECT customer_id,payload FROM reservations WHERE id=?").get(id));
     if(!row)throw new AccountError("Reserva não encontrada.",404);
     const reservation=JSON.parse(String(row.payload)) as LocalReservation;
+    if(reservation.status!=="request_prepared"||!reservation.expiresAt||Date.parse(reservation.expiresAt)<=Date.now())throw new AccountError("Esta reserva não está mais disponível para pagamento.",409);
     const catalog=(await readCatalog());let subtotalCents=0;
     for(const item of reservation.items){
       const product=catalog.find(product=>product.id===item.productId);

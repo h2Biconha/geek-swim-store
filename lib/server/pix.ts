@@ -6,7 +6,7 @@ import { staticPhonePix } from "@/lib/pix";
 import { AccountError } from "./errors";
 
 export async function getPixPayment(amountCents?:number,reference?:string) {
-  if(process.env.NEXT_PUBLIC_CHECKOUT_MODE==="reservation")throw new AccountError("Pagamentos online ainda não estão disponíveis. Confirme sua solicitação com a equipe.",503);
+  if(["reservation","stripe"].includes(process.env.NEXT_PUBLIC_CHECKOUT_MODE||""))throw new AccountError("Pix manual indisponível neste checkout. Acompanhe seu pedido na conta.",503);
   let raw: unknown;
   try { raw = JSON.parse(await readFile(resolve(/* turbopackIgnore: true */ process.env.GEEK_SWIM_PIX_CONFIG_PATH || ".store/pix.json"),"utf8")); }
   catch { throw new AccountError("O Pix ainda não está disponível. Confirme o pagamento no atendimento.",503); }

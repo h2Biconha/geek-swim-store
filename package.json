@@ -15,7 +15,8 @@
     "backup": "node scripts/backup-store.mjs",
     "backup:check": "node scripts/check-backup.mjs",
     "test": "node scripts/check-all.mjs",
-    "test:site": "node scripts/check-site.mjs"
+    "test:site": "node scripts/check-site.mjs",
+    "test:stripe": "node scripts/check-stripe.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

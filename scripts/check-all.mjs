@@ -8,11 +8,11 @@ const data=mkdtempSync(join(tmpdir(),'geek-swim-suite-'));
 try{
 const buildDir=relative(process.cwd(),isolated);
 const env={...process.env,NEXT_BUILD_DIR:buildDir,GEEK_SWIM_DATABASE_PATH:join(data,'accounts.sqlite'),GEEK_SWIM_CATALOG_DATABASE_PATH:join(data,'catalog.sqlite'),OPENAI_API_KEY:''};
-for(const key of ['AUTH','SOCIAL','PIX','ADMIN','NOVA'])env[key+'_TEST_BUILD_DIR']=buildDir;
+for(const key of ['AUTH','SOCIAL','PIX','ADMIN','NOVA','STRIPE'])env[key+'_TEST_BUILD_DIR']=buildDir;
 const build=spawnSync(process.execPath,['node_modules/next/dist/bin/next','build'],{stdio:'inherit',windowsHide:true,env});
 if(build.error)throw build.error;
 if(build.status!==0)throw new Error('Falha ao compilar o build isolado dos testes.');
-for(const name of ['cart','size-charts','oidc','auth','social','pix','admin','nova']){
+for(const name of ['cart','size-charts','oidc','auth','social','pix','admin','nova','stripe']){
   const r=spawnSync(process.execPath,[`scripts/check-${name}.mjs`],{stdio:'inherit',windowsHide:true,env});
   if(r.error)throw r.error;
   if(r.status!==0)throw new Error(`Falha na suíte ${name}: ${r.status}`);
