@@ -23,6 +23,6 @@ export default function ProductDetails({product,selection:size,onSelect:setSize,
     {optionLabel === "Variação" && <p className="store-note">{product.visual === "slides" ? "Venda por par na cor e numeração selecionadas." : "Venda por unidade da versão selecionada."}</p>}
     <SizeGuide product={product}/>
     <button className="button button-ink purchase-button" disabled={!product.sizes.includes(size) || product.stock === 0} data-track="product:add-cart" onClick={()=>{addItem(product,size);setOpen(true);}}>{product.stock === 0 ? "Indisponível" : "Adicionar à sacola"} <ArrowUpRight size={18}/></button>
-    <details className="purchase-shipping"><summary data-track="product:shipping-toggle">Calcular frete <span aria-hidden="true">+</span></summary><ShippingCalculator source="product"/></details>
+    <details className="purchase-shipping"><summary data-track="product:shipping-toggle">Calcular frete <span aria-hidden="true">+</span></summary><ShippingCalculator source="product" productId={product.id}/></details>
   </div>;
 }

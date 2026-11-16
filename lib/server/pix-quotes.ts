@@ -29,6 +29,7 @@ export async function releasePixQuote(id:unknown,shipping:unknown,adminId:string
     const row=(await database.prepare("SELECT customer_id,payload FROM reservations WHERE id=?").get(id));
     if(!row)throw new AccountError("Reserva não encontrada.",404);
     const reservation=JSON.parse(String(row.payload)) as LocalReservation;
+    if(reservation.shipping&&shipping!==reservation.shipping.priceCents)throw new AccountError("Preserve o frete fixo escolhido pelo cliente. Para outra entrega, prepare um novo pedido.",409);
     if(reservation.status!=="request_prepared"||!reservation.expiresAt||Date.parse(reservation.expiresAt)<=Date.now())throw new AccountError("Esta reserva não está mais disponível para pagamento.",409);
     const catalog=(await readCatalog());let subtotalCents=0;
     for(const item of reservation.items){

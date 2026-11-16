@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import type { CustomerProfile,LocalReservation } from "@/context/AuthContext";
 import { digits,maskCPF,maskCEP,validateCPF,type Address } from "@/lib/customer";
 import { readCatalog } from "./catalog";
+import type {OrderShipping} from "@/lib/shipping";
 
 const derive=promisify(scrypt);
 let database:StoreDatabase|undefined;
@@ -41,10 +42,11 @@ export function validateProfile(value:unknown):Omit<CustomerProfile,"id"> {
   return {name,email,whatsapp,cpf,address:address(data.address),...(data.giftAddress?{giftAddress:address(data.giftAddress)}:{})};
 }
 const digest=(value:string)=>createHash("sha256").update(value).digest("hex");
-export async function rateLimit(key:string,limit=10){
-  const hash=digest(key);const now=Date.now();(await (await db()).prepare("DELETE FROM attempts WHERE expires_at<?").run(now));const row=(await (await db()).prepare("SELECT count,expires_at FROM attempts WHERE key=?").get(hash));
-  if(row&&Number(row.expires_at)>now&&Number(row.count)>=limit)throw new AccountError("Muitas tentativas. Aguarde 15 minutos e tente novamente.",429);
-  (await (await db()).prepare("INSERT INTO attempts(key,count,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN attempts.expires_at>? THEN attempts.count+1 ELSE 1 END, expires_at=CASE WHEN attempts.expires_at>? THEN attempts.expires_at ELSE ? END").run(hash,now+900000,now,now,now+900000));
+export async function rateLimit(key:string,limit=10,windowMs=900000){
+  const hash=digest(key),now=Date.now(),database=await db();
+  await database.prepare("DELETE FROM attempts WHERE expires_at<?").run(now);
+  const row=await database.prepare("INSERT INTO attempts(key,count,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN attempts.expires_at>? THEN attempts.count+1 ELSE 1 END, expires_at=CASE WHEN attempts.expires_at>? THEN attempts.expires_at ELSE ? END RETURNING count").get(hash,now+windowMs,now,now,now+windowMs);
+  if(Number(row?.count)>limit)throw new AccountError("Muitas tentativas. Aguarde e tente novamente.",429);
 }
 export async function registerAccount(value:unknown,password:unknown){
   const profile=validateProfile(value);
@@ -84,7 +86,7 @@ export async function changeCustomerPassword(id:string,current:unknown,next:unkn
   if(typeof current!=="string"||current.length>128||!timingSafeEqual(candidate,Buffer.from(hash,"hex")))throw new AccountError("A senha atual não confere.");
   if(current===next)throw new AccountError("Escolha uma senha diferente da atual.");
   const nextSalt=randomBytes(16).toString("hex"),key=await derive(next,nextSalt,64) as Buffer;
-  (await db()).exec("BEGIN IMMEDIATE");try{const result=(await (await db()).prepare("UPDATE customers SET password_hash=? WHERE id=? AND password_hash=?").run(nextSalt+":"+key.toString("hex"),id,String(row.password_hash)));if(!result.changes)throw new AccountError("A senha foi alterada em outra sessão. Entre novamente.",409);(await (await db()).prepare("DELETE FROM sessions WHERE customer_id=?").run(id));(await db()).exec("COMMIT");}catch(error){(await db()).exec("ROLLBACK");throw error;}
+  await (await db()).exec("BEGIN IMMEDIATE");try{const result=(await (await db()).prepare("UPDATE customers SET password_hash=? WHERE id=? AND password_hash=?").run(nextSalt+":"+key.toString("hex"),id,String(row.password_hash)));if(!result.changes)throw new AccountError("A senha foi alterada em outra sessão. Entre novamente.",409);(await (await db()).prepare("DELETE FROM sessions WHERE customer_id=?").run(id));await (await db()).exec("COMMIT");}catch(error){await (await db()).exec("ROLLBACK");throw error;}
 }
 export async function updateProfile(id:string,value:unknown){
   const previous=(await (await db()).prepare("SELECT profile FROM customers WHERE id=?").get(id));
@@ -105,7 +107,7 @@ export async function updateCollection(id:string,input:unknown):Promise<Customer
   (await (await db()).prepare("UPDATE customers SET profile=? WHERE id=?").run(JSON.stringify(profile),id));
   return profile;
 }
-export async function saveReservation(customerId:string,input:unknown):Promise<LocalReservation> {
+export async function saveReservation(customerId:string,input:unknown,verifiedShipping?:OrderShipping):Promise<LocalReservation> {
   if(!input||typeof input!=="object")throw new AccountError("Reserva inválida.");
   const value=input as Record<string,unknown>;
   const requestKey=typeof value.requestKey==="string"?value.requestKey:"";
@@ -118,7 +120,7 @@ export async function saveReservation(customerId:string,input:unknown):Promise<L
     if(!Number.isInteger(quantity)||quantity<1||quantity>99)throw new AccountError("Quantidade inválida.");
     return {productId:text(item.productId,80),name:text(item.name,150),size:text(item.size,20),quantity,giftNote:"",unitPriceCents:typeof item.unitPriceCents==="number"?item.unitPriceCents:null};
   });
-  const record:LocalReservation={id:"GS-"+randomUUID().slice(0,8).toUpperCase(),createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+30*60000).toISOString(),items,status:"request_prepared",intent:text(value.intent,50),...(deliveryAddress?{deliveryAddress}:{})};
+  const record:LocalReservation={id:"GS-"+randomUUID().slice(0,8).toUpperCase(),createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+30*60000).toISOString(),items,status:"request_prepared",intent:text(value.intent,50),...(deliveryAddress?{deliveryAddress}:{}),...(verifiedShipping?{shipping:{...verifiedShipping}}:{})};
   const database=(await db()),alias=(await inventoryAlias(database));(await database.exec("BEGIN IMMEDIATE"));
   try{
     if(requestKey){const previous=(await database.prepare("SELECT r.payload FROM checkout_requests k JOIN reservations r ON r.id=k.reservation_id WHERE k.customer_id=? AND k.request_key=?").get(customerId,requestKey));if(previous){(await database.exec("COMMIT"));return JSON.parse(String(previous.payload));}}

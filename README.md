@@ -52,3 +52,5 @@ A biblioteca e os arquivos de produção não entram no rastreamento de arquivos
 - A revisão mais recente está em [docs/REVISAO-SITE.md](docs/REVISAO-SITE.md).
 
 As orientações do Next local ficam em `node_modules/next/dist/docs/`; consulte-as antes de mudar APIs ou estrutura.
+
+Frete fixo por estado: [tabela baseada na Hotprint](docs/FRETE-FIXO-HOTPRINT.md). Não exige acesso CWS.

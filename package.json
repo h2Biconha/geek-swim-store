@@ -16,7 +16,9 @@
     "backup:check": "node scripts/check-backup.mjs",
     "test": "node scripts/check-all.mjs",
     "test:site": "node scripts/check-site.mjs",
-    "test:stripe": "node scripts/check-stripe.mjs"
+    "test:stripe": "node scripts/check-stripe.mjs",
+    "test:shipping": "node scripts/check-shipping.mjs",
+    "test:shipping:fixed": "node scripts/check-fixed-shipping.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

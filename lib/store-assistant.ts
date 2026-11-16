@@ -91,7 +91,7 @@ const faq:Record<AssistantTopic,Omit<StoreReply,"mode">>={
     ]
   },
   "shipping": {
-    "answer": "Consulte o CEP na página do produto ou na sacola. O endereço é consultado via ViaCEP. Os prazos Expresso e Padrão exibidos são simulações de trânsito após despacho; o prazo real, a produção e o frete são confirmados antes do pedido.",
+    "answer": "Informe o CEP de entrega no produto, na sacola ou no checkout. A GeekSwim tem frete fixo por estado, com opções PAC e SEDEX baseadas em cotações de referência da Hotprint para até três itens no pacote padrão. Os envios partem de São Paulo, CEP 08150-000. São 5 a 8 dias úteis de produção, mais transporte, sem taxa extra de embalagem. O prazo real pode variar conforme a localidade. Pedidos maiores precisam de cotação com a equipe.",
     "links": [
       {
         "label": "Informações de entrega",

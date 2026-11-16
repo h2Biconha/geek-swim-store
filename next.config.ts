@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: { "/*": ["./.store/**/*", "./.react-bits-backup/**/*", "./output/**/*", "./produtos/**/*"] },
   partialPrefetching: true,
   turbopack: {
+    root: process.env.GEEK_SWIM_BUILD_ROOT || process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
