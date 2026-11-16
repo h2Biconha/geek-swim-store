@@ -19,7 +19,7 @@ Catálogo administrável, busca, filtros, favoritos, sacola, checkout de reserva
 - WhatsApp comercial configurado: +55 32 99967-3451.
 - Confirmar amostras, medidas, estoques e personalização colorida do chinelo com o fornecedor.
 - Definir frete, produção/expedição, trocas e atendimento.
-- Supabase e Netlify implantados, com HTTPS e migração conferida. Stripe e n8n ficam pendentes; pagamentos desativados a pedido do proprietário. O checkout recebe solicitações/reservas, sem cobrança online.
+- Supabase e Netlify implantados, com HTTPS e migração conferida. Integração Stripe implementada e homologada parcialmente em modo de teste, com chave e webhook de teste configurados como segredos exclusivos de produção. Vendas reais aguardam ativação cadastral/bancária da conta e testes de cartão. n8n pendente. O checkout recebe solicitações/reservas, sem cobrança online. Estado detalhado em docs/PAGAMENTOS-STRIPE.md.
 - Não confundir diferença venda-custo com lucro líquido. Atenção especial à margem do short.
 - Antes de ativar cobranças, configurar e testar o provedor de pagamentos. Credencial administrativa online no arquivo privado .store/admin-access-cloud.txt.
 
