@@ -13,7 +13,7 @@ Atualizado em 16/11/2026 (São Paulo).
 - Produção pública e prévias privadas, conforme autorização específica. Conferência externa aprovada e registrada em output/infraestrutura/publicacao.json.
 
 ## Operação nesta etapa
-O proprietário pediu para deixar pagamentos para depois e priorizar o site online. NEXT_PUBLIC_CHECKOUT_MODE=reservation mantém solicitações e reservas, sem cobranças online/Pix/Stripe. WhatsApp autorizado: +55 32 99967-3451. Integrações Stripe e n8n continuam pendentes; não declarar que foram concluídas.
+O proprietário autorizou a ativação de pagamentos por cartão via Stripe. O contexto de produção está configurado para Stripe; os demais contextos permanecem em reservation. A implantação e a entrega de eventos de produção devem ser verificadas antes de declarar a operação concluída. WhatsApp autorizado: +55 32 99967-3451. n8n continua pendente.
 
 ## Credenciais
 As duas credenciais necessárias foram autorizadas expressamente para a produção do projeto Netlify GeekSwim:

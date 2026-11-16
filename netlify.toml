@@ -8,6 +8,9 @@
   SUPABASE_STORAGE_BUCKET = "geekswim-media"
   NEXT_PUBLIC_CHECKOUT_MODE = "reservation"
 
+[context.production.environment]
+  NEXT_PUBLIC_CHECKOUT_MODE = "stripe"
+
 [functions]
   node_bundler = "esbuild"
 

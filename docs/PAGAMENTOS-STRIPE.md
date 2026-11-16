@@ -4,9 +4,9 @@ Atualizado em 16/11/2026, São Paulo.
 
 ## Estado real
 
-A integração foi implementada e validada em testes isolados e na API oficial Stripe, sem movimentação financeira. A conta GeekSwim foi criada: conta de produção acct_1UcOzO7q08uEevmZ, área restrita de teste acct_1UbWSg5MoZAgq7bZ. A ativação cadastral e bancária de produção ainda precisa ser concluída pelo proprietário. A loja pública continua em modo de solicitações, sem cobranças online.
+A integração foi implementada e validada em ambiente de teste, sem movimentação financeira. A conta de produção é acct_1UcOzO7q08uEevmZ e a área de teste é acct_1UbWSg5MoZAgq7bZ. No painel Stripe, o status não apresentava tarefas ativas em 16/11/2026; a disponibilidade efetiva de cobranças e repasses ainda precisa ser confirmada em produção.
 
-Webhook de teste criado com autorização específica: we_1UcP895MoZAgq7bZquC9wnmA; somente checkout.session.completed e checkout.session.async_payment_succeeded, escopo da própria conta e payload snapshot. Chave de teste e segredo salvos no arquivo privado .env.stripe.local e nas variáveis secretas da produção Netlify, restritas a Builds, Functions e Runtime; prévias, branches, agentes e desenvolvimento local desmarcados. Nenhuma chave live foi configurada. A cópia da chave pelo Get-Clipboard local foi autorizada explicitamente e o valor não foi exibido.
+Webhook de produção criado e ativo com checkout.session.completed e checkout.session.async_payment_succeeded, escopo da própria conta e payload snapshot. Sua assinatura foi renovada e salva junto da chave restrita de produção nas variáveis secretas da Netlify, restritas a Builds, Functions e Runtime; prévias, branches, agentes e desenvolvimento local estão vazios. A chave e o segredo de teste permanecem no arquivo privado .env.stripe.local.
 
 O proprietário não dispõe de orçamento para domínio: manter geekswim-store.netlify.app. Não comprar domínio, contratar assinatura ou ampliar o plano da hospedagem.
 
@@ -30,7 +30,7 @@ Variáveis privadas do servidor, nunca `NEXT_PUBLIC_` e nunca Git:
 - `STRIPE_MODE`: `test` durante homologação; `live` para vendas reais.
 - `STRIPE_PAYMENTS_ENABLED`: manter `false` até concluir homologação.
 
-Interface: `NEXT_PUBLIC_CHECKOUT_MODE=stripe` exige novo build. A produção está em `reservation` no painel e em netlify.toml. Atualizar ambos somente após concluir a ativação. Origem atual: `GEEK_SWIM_SITE_ORIGIN=geekswim-store.netlify.app`.
+Interface: `NEXT_PUBLIC_CHECKOUT_MODE=stripe` exige novo build e foi configurado na produção da Netlify. O arquivo netlify.toml mantém `reservation` por padrão e define `stripe` para o contexto de produção. A origem está configurada com HTTPS no domínio da Netlify.
 
 Endpoint: `geekswim-store.netlify.app/api/payments/stripe/webhook`.
 Eventos: `checkout.session.completed` e `checkout.session.async_payment_succeeded`.
@@ -51,8 +51,8 @@ Planos padrão Stripe não têm mensalidade, mas há taxa por transação e even
 
 `npm test` inclui nove grupos, com testes Stripe de divergência de valor/moeda/cliente/ambiente, propriedade de pedido, criação/reutilização de sessão com API simulada, confirmação atômica, repetição de eventos, assinatura bruta/adulterada, autenticação, origem e bloqueio sem configuração. Testes usam bancos e dados temporários, sem cobrança real. Log privado: `.store/stripe-validation.log`.
 
-Homologação adicional com a API Stripe real, exclusivamente em teste e bancos locais temporários: chave e conta verificadas; criação/reutilização da Checkout Session com preço aprovado; valor e BRL conferidos; evento assinado que alega pagamento não confirma pedido quando a API informa unpaid; cancelamento encerra a sessão na Stripe. Nenhum dinheiro movimentado. Relatório: output/infraestrutura/stripe-homologacao.json. Teste de cartão aprovado/recusado e habilitação live ainda pendentes; não declarar homologação completa de vendas reais.
+Homologação adicional com a API Stripe real, exclusivamente em teste e bancos locais temporários: chave e conta verificadas; criação/reutilização da Checkout Session com preço aprovado; valor e BRL conferidos; evento assinado que alega pagamento não confirma pedido quando a API informa unpaid; cancelamento encerra a sessão na Stripe. Nenhum dinheiro movimentado. Relatório anterior: output/infraestrutura/stripe-homologacao.json. A disponibilidade da conta e a entrega do webhook em produção precisam de verificação separada.
 
-As duas variáveis secretas foram aplicadas na produção da Netlify por nova implantação do commit 307dc75, mantendo o modo reservation. Verificação pública: mensagem de diagnóstico assinada, sem cliente ou pedido, retornou 200; mesmo corpo adulterado retornou 400; checkout permanece em solicitações. Relatório: output/infraestrutura/stripe-servidor.json. Isso verifica assinatura e configuração HTTPS, mas não substitui um pagamento de cartão concluído nem prova entrega automática de um evento de compra pela Stripe.
+O checkout hospedado foi concluído com cartão fictício em ambiente de teste. Uma confirmação assinada foi processada duas vezes e registrou o pedido pago uma única vez; uma simulação separada de cartão recusado também foi validada pela API Stripe em teste. Isso não verifica a entrega automática de evento real em produção. Um diagnóstico anterior do endpoint de teste retornou 200 com assinatura válida e 400 com corpo adulterado.
 
 Referências: https://docs.stripe.com/checkout/fulfillment.md?ui=full-page e https://docs.stripe.com/events/manage-webhook-endpoints.
