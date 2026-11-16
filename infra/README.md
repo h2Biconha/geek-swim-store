@@ -1,6 +1,6 @@
 # Infraestrutura GEEK SWIM
 
-Estado em 16/11/2026: produção pública em https://geekswim-store.netlify.app, hospedagem Netlify Free e banco/imagens Supabase. Conferência externa aprovada. Pagamentos e n8n continuam pendentes. O plano abaixo documenta a preparação histórica; para o estado atual e instruções de operação, consultar [DEPLOYMENT-SUPABASE-NETLIFY.md](../docs/DEPLOYMENT-SUPABASE-NETLIFY.md) e output/infraestrutura/publicacao.json.
+Estado em 16/11/2026: produção pública em geekswim-store.netlify.app, hospedagem Netlify Free e banco/imagens Supabase. Conferência externa aprovada. Pagamentos e n8n continuam pendentes. O plano abaixo documenta a preparação histórica; para o estado atual e instruções de operação, consultar [DEPLOYMENT-SUPABASE-NETLIFY.md](../docs/DEPLOYMENT-SUPABASE-NETLIFY.md) e output/infraestrutura/publicacao.json.
 
 ## Decisões técnicas
 

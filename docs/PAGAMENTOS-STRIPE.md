@@ -6,7 +6,7 @@ Atualizado em 16/11/2026, São Paulo.
 
 A integração foi implementada e validada em testes isolados, sem movimentação financeira. A conta Stripe ainda precisa ser criada e verificada pelo proprietário. Não há chave real nem webhook oficial configurado. A loja pública continua em modo de solicitações, sem cobranças online.
 
-O proprietário não dispõe de orçamento para domínio: manter https://geekswim-store.netlify.app. Não comprar domínio, contratar assinatura ou ampliar o plano da hospedagem.
+O proprietário não dispõe de orçamento para domínio: manter geekswim-store.netlify.app. Não comprar domínio, contratar assinatura ou ampliar o plano da hospedagem.
 
 ## Fluxo implementado
 
@@ -28,9 +28,9 @@ Variáveis privadas do servidor, nunca `NEXT_PUBLIC_` e nunca Git:
 - `STRIPE_MODE`: `test` durante homologação; `live` para vendas reais.
 - `STRIPE_PAYMENTS_ENABLED`: manter `false` até concluir homologação.
 
-Interface: `NEXT_PUBLIC_CHECKOUT_MODE=stripe` exige novo build. A produção está em `reservation` no painel e em netlify.toml. Atualizar ambos somente após concluir a ativação. Origem atual: `GEEK_SWIM_SITE_ORIGIN=https://geekswim-store.netlify.app`.
+Interface: `NEXT_PUBLIC_CHECKOUT_MODE=stripe` exige novo build. A produção está em `reservation` no painel e em netlify.toml. Atualizar ambos somente após concluir a ativação. Origem atual: `GEEK_SWIM_SITE_ORIGIN=geekswim-store.netlify.app`.
 
-Endpoint: `https://geekswim-store.netlify.app/api/payments/stripe/webhook`.
+Endpoint: `geekswim-store.netlify.app/api/payments/stripe/webhook`.
 Eventos: `checkout.session.completed` e `checkout.session.async_payment_succeeded`.
 
 Chaves de produção devem ser enviadas exclusivamente às variáveis secretas de produção do projeto Netlify geekswim-store. Não colocar em prévias, branches, desenvolvimento, capturas ou chat. Antes de transmitir novas credenciais, obter autorização específica para a chave, destino e escopo.

@@ -8,7 +8,7 @@ Atualizado em 16/11/2026 (São Paulo).
 - Imagens: 27 arquivos conferidos por SHA-256 no bucket privado geekswim-media. A aplicação fornece as imagens pela rota /media; a chave de serviço fica no servidor.
 - Hospedagem escolhida: Netlify Free, em lugar da Vercel Hobby, por preferência do proprietário por hospedagem gratuita com uso comercial permitido.
 - Repositório privado: h2Biconha/geek-swim-store; branch de produção codex/supabase-netlify.
-- Projeto Netlify: geekswim-store, id c10abd22-d0c8-406c-a3e5-ae9cf0a4d73c. Endereço configurado https://geekswim-store.netlify.app.
+- Projeto Netlify: geekswim-store, id c10abd22-d0c8-406c-a3e5-ae9cf0a4d73c. Endereço configurado geekswim-store.netlify.app.
 - Primeira implantação compilou, mas foi bloqueada pelo classificador de segredos: opções não confidenciais foram importadas como secretas. Corrigidas somente as quatro opções aprovadas pelo proprietário. Verificação de segredos permanece ativa.
 - Produção pública e prévias privadas, conforme autorização específica. Conferência externa aprovada e registrada em output/infraestrutura/publicacao.json.
 

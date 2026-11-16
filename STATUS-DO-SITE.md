@@ -2,7 +2,7 @@
 
 Atualização: 16/11/2026 (São Paulo).
 
-Loja publicada em https://geekswim-store.netlify.app, com produção pública na Netlify e banco/imagens persistentes no Supabase. Prévias privadas e painel administrativo com login. Conferência externa aprovada: 22 páginas, 27 imagens, preços dos seis produtos, login administrativo e rascunhos privados. Relatório: output/infraestrutura/publicacao.json.
+Loja publicada em geekswim-store.netlify.app, com produção pública na Netlify e banco/imagens persistentes no Supabase. Prévias privadas e painel administrativo com login. Conferência externa aprovada: 22 páginas, 27 imagens, preços dos seis produtos, login administrativo e rascunhos privados. Relatório: output/infraestrutura/publicacao.json.
 
 ## Catálogo
 - 19 cadastros preservados no painel: seis publicados na loja online e 13 rascunhos em desenvolvimento.
