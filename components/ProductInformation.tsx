@@ -11,7 +11,6 @@ export default function ProductInformation({product}:{product:Product}){
       <details><summary>{solar ? "Caimento & cuidado" : "Material & acabamento"}<span aria-hidden="true">+</span></summary><div className="product-information-body"><dl>
         <div><dt>Modelagem</dt><dd>{product.fit==="oversized"?(product.name.includes("Boxy")?"Boxy: ampla, com proporção quadrada.":"Oversized: volume amplo e caimento solto."):product.fit==="babylook"?"Babylook: silhueta acinturada, próxima ao corpo.":product.fit==="cropped"?"Cropped: silhueta curta e caimento solto.":product.fit==="longline"?"Long-Line: silhueta alongada.":product.fit==="accessory"?"Acessório com proporções próprias.":"Tradicional: volume equilibrado."}</dd></div>
         <div><dt>Cor</dt><dd>{product.tone}</dd></div><div><dt>{solar ? "O toque" : "Material e composição"}</dt><dd>{product.material}</dd></div>
-        <div><dt>{solar ? "A assinatura" : "Acabamento"}</dt><dd>{product.finish}</dd></div>
         <div><dt>Medidas e cuidados</dt><dd>{product.technicalSheet.measurements} {product.technicalSheet.care}</dd></div>
       </dl></div></details>
       <details><summary>{solar ? "A assinatura da peça" : "Ideia da peça"}<span aria-hidden="true">+</span></summary><div className="product-information-body"><p>{product.storytelling.idea}</p><p>{product.storytelling.concept}</p></div></details>
