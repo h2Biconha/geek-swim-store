@@ -80,7 +80,11 @@ try {
   assert.equal((await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, origin: "https://other.invalid", body: { ...body, version: product.version } })).response.status, 403);
   const published = await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, body: { ...body, version: product.version, status: "published" } });
   assert.equal(published.response.status, 200); product = published.data.product;
-  for(let retry=0;retry<20;retry++){html=await(await fetch(base+"/produto/produto-teste-admin")).text();if(html.includes("Produto de Teste Admin")&&html.includes("129,90"))break;await new Promise(resolve=>setTimeout(resolve,50));} assert.ok(html.includes("Produto de Teste Admin") && html.includes("129,90"));
+  // Route Handler revalidation regenerates the page on the next visit. Allow a
+  // bounded regeneration interval on shared CI runners; still require the restored price.
+  const restoredDeadline=Date.now()+10000;
+  do{html=await(await fetch(base+"/produto/produto-teste-admin",{cache:"no-store"})).text();if(html.includes("Produto de Teste Admin")&&html.includes("129,90"))break;await new Promise(resolve=>setTimeout(resolve,100));}while(Date.now()<restoredDeadline);
+  assert.ok(html.includes("Produto de Teste Admin")&&html.includes("129,90"),"Produto recuperado e preço correto devem voltar ao HTML público em até 10 segundos.");
   const publicCatalog=await(await fetch(base+"/api/catalog")).json();
   assert.equal(publicCatalog.products.find(item=>item.id===product.id).priceCents,12990);
   assert.equal(publicCatalog.products[0].id,product.id,"Destaque 1 deve aparecer primeiro");
