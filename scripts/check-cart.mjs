@@ -1,8 +1,17 @@
 import assert from "node:assert/strict";
 import {cartTotals,formatMoney} from "../lib/cart-totals.ts";
-import {readCartItems} from "../lib/cart-storage.ts";
+import {readCartItems,readCartState,settlePaidCart} from "../lib/cart-storage.ts";
 import {productForSelection,productSelectionLabel} from "../lib/product-selection.ts";
 assert.deepEqual(readCartItems(null),[]);
+const originalCart=[{key:'original',productId:'shirt',size:'M',quantity:3},{key:'new',productId:'slides',size:'39',quantity:1}];
+const snapshot=[{key:'original',productId:'shirt',size:'M',quantity:1}];
+assert.deepEqual(readCartState(originalCart).items,originalCart,'Sacolas antigas precisam continuar legíveis.');
+const settled=settlePaidCart(originalCart,'GS-AABBCCDD',snapshot);
+assert.equal(settled.items[0].quantity,2,'Quantidade adicionada após o checkout deve permanecer.');
+assert.equal(settled.items[1].quantity,1,'Outros produtos não devem ser removidos.');
+assert.deepEqual(settlePaidCart(settled,'GS-AABBCCDD',snapshot),settled,'Reabrir o pedido pago não pode descontar a sacola novamente.');
+assert.deepEqual(readCartItems(JSON.parse(JSON.stringify(settled))),settled.items,'O recibo da sacola deve sobreviver à recarga.');
+assert.equal(settlePaidCart([{...originalCart[0],key:'re-added'}],'GS-11223344',snapshot).items[0].quantity,3,'Um item removido e adicionado de novo não pertence ao checkout antigo.');
 assert.deepEqual(readCartItems([null,{},false,{key:'a',productId:'p',size:'M',quantity:'2'}]),[]);
 assert.deepEqual(readCartItems([{key:'a',productId:'p',size:'M',quantity:100},{key:'a',productId:'p',size:'M',quantity:1}]),[{key:'a',productId:'p',size:'M',quantity:99}]);
 const item=(price,quantity)=>({product:{priceCents:price},quantity});

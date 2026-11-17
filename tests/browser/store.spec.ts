@@ -103,6 +103,53 @@ test("busca, tamanho, sacola, login, pagamento automático e acompanhamento", as
   await expect(
     page.getByRole("link", { name: /Continuar pagamento/ }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Abrir sacola, 1 itens", exact: true }),
+  ).toBeVisible();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator(".reservation-history")).toContainText(
+    reservations[0].id,
+  );
+  await expect(
+    page.getByRole("button", { name: "Abrir sacola, 1 itens", exact: true }),
+  ).toBeVisible();
+  // Only the browser's provider response is simulated here; server confirmation is tested separately.
+  const paidSession = await (
+    await page.request.get("http://127.0.0.1:3048/api/auth/session")
+  ).json();
+  paidSession.reservations = paidSession.reservations.map(
+    (order: { id: string }) =>
+      order.id === reservations[0].id
+        ? { ...order, status: "paid", paidAt: new Date().toISOString() }
+        : order,
+  );
+  await page.route("**/api/auth/session", (route) =>
+    route.fulfill({ json: paidSession }),
+  );
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("button", { name: "Abrir sacola, 0 itens", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".reservation-history")).toContainText(
+    "Pagamento confirmado",
+  );
+  await page.goto("/produto/camiseta-heavy-oversized-boxy", {
+    waitUntil: "domcontentloaded",
+  });
+  await page
+    .locator(".visible-size-grid")
+    .getByRole("button", { name: "M", exact: true })
+    .click();
+  await page.getByRole("button", { name: /Adicionar à sacola/ }).click();
+  await page.getByRole("button", { name: "Fechar", exact: true }).click();
+  await page.goto("/conta?aba=orders", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("button", { name: "Abrir sacola, 1 itens", exact: true }),
+  ).toBeVisible();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("button", { name: "Abrir sacola, 1 itens", exact: true }),
+  ).toBeVisible();
 });
 
 test("SEO público e isolamento das áreas privadas", async ({

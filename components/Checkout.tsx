@@ -178,12 +178,19 @@ function CheckoutOrder({ profile }: { profile: CustomerProfile }) {
         let key = crypto.randomUUID();
         try {
           const raw = localStorage.getItem("geek_swim_checkout_request");
-          const prior = raw && raw.length < 1000 ? JSON.parse(raw) : null;
+          const prior = raw && raw.length < 20000 ? JSON.parse(raw) : null;
           if (
             !reservations.some(
               (order) =>
                 order.id === prior?.orderId &&
-                ["cancelled", "expired"].includes(order.status),
+                [
+                  "cancelled",
+                  "expired",
+                  "paid",
+                  "preparing",
+                  "shipped",
+                  "completed",
+                ].includes(order.status),
             ) &&
             prior?.owner === profile.id &&
             prior?.fingerprint === fingerprint &&
@@ -223,7 +230,16 @@ function CheckoutOrder({ profile }: { profile: CustomerProfile }) {
         if (prior?.owner === profile.id && prior?.key === request.current.key)
           localStorage.setItem(
             "geek_swim_checkout_request",
-            JSON.stringify({ ...prior, orderId: id }),
+            JSON.stringify({
+              ...prior,
+              orderId: id,
+              cartItems: items.map((item) => ({
+                key: item.key,
+                productId: item.product.id,
+                size: item.size,
+                quantity: item.quantity,
+              })),
+            }),
           );
       } catch {}
       setOrder({ id, signature });

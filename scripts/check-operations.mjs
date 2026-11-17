@@ -30,6 +30,10 @@ assert.equal(clientKey(request),'shared');process.env.NETLIFY='true';assert.equa
 process.env.NETLIFY='false';process.env.GEEK_SWIM_TRUST_PROXY='true';assert.equal(clientKey(request),'1.2.3.4');
 assert.equal(clientKey(new Request('https://shop.example.invalid',{headers:{'x-forwarded-for':'not-an-ip'}})),'shared');
 assert(postgresSql('SELECT * FROM password_resets WHERE token_hash=?').includes('geekswim.password_resets'));
+assert.equal(postgresSql('INSERT OR IGNORE INTO automation_outbox(id,event_type,payload,created_at,attempts) VALUES(?,?,?,?,0)'), 'INSERT INTO geekswim.automation_outbox(id,event_type,payload,created_at,attempts) VALUES($1,$2,$3,$4,0) ON CONFLICT DO NOTHING');
+assert.equal(postgresSql("SELECT attempts FROM automation_outbox WHERE payload='attempts ? inventory.customers' AND id=?"), "SELECT attempts FROM geekswim.automation_outbox WHERE payload='attempts ? inventory.customers' AND id=$1");
+assert.equal(postgresSql('UPDATE attempts SET count=attempts.count+1 WHERE key=?'), 'UPDATE geekswim.attempts SET count=attempts.count+1 WHERE key=$1');
+assert.equal(postgresSql('SELECT r.payload FROM reservations r JOIN customers c ON c.id=r.customer_id WHERE r.id=?'), 'SELECT r.payload FROM geekswim.reservations r JOIN geekswim.customers c ON c.id=r.customer_id WHERE r.id=$1');
 await withStoreRequest(async()=>{
   const db=await accountDatabase();
   const attempts=await Promise.allSettled(Array.from({length:12},()=>rateLimit('atomic-test',5,60000)));

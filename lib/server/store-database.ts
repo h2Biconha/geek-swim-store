@@ -86,7 +86,7 @@ const tables = [
   "stripe_checkout_intents",
 ];
 export function postgresSql(input: string) {
-  let sql = input.replace(/\b(?:inventory|main)\./g, "");
+  let sql = input;
   sql = sql.replace(
     /json_extract\((\w+),'\$\.([a-zA-Z]+)'\)/g,
     "($1::jsonb->>'$2')",
@@ -106,10 +106,14 @@ export function postgresSql(input: string) {
       i % 2
         ? part
         : part
+            .replace(/\b(?:inventory|main)\./g, "")
             .replace(/\?/g, () => "$" + ++index)
             .replace(
-              new RegExp("\\b(" + tables.join("|") + ")\\b", "g"),
-              "geekswim.$1",
+              new RegExp(
+                "\\b(FROM|JOIN|INTO|UPDATE)\\s+(" + tables.join("|") + ")\\b",
+                "gi",
+              ),
+              "$1 geekswim.$2",
             ),
     )
     .join("");

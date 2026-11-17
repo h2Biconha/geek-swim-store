@@ -1,11 +1,13 @@
 "use client";
 import { stripeCheckoutUrl } from "@/lib/stripe-checkout";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/context/AuthContext";
 import Link from "next/link";
 import { STRIPE_CHECKOUT, RESERVATION_ONLY } from "@/lib/commerce-mode";
 import { formatMoney } from "@/lib/cart-totals";
 import PixPayment from "./PixPayment";
 function StripePayment({ reservationId }: { reservationId: string }) {
+  const { refresh } = useAuth();
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [state, setState] = useState(""),
@@ -35,6 +37,8 @@ function StripePayment({ reservationId }: { reservationId: string }) {
         setState(data.state);
         setTotal(data.totalCents ?? null);
         setError("");
+        if (["paid", "preparing", "shipped", "completed"].includes(data.state))
+          await refresh();
       } catch (error) {
         if (!controller.signal.aborted)
           setError(
@@ -52,7 +56,7 @@ function StripePayment({ reservationId }: { reservationId: string }) {
       controller.abort();
       clearInterval(timer);
     };
-  }, [reservationId]);
+  }, [reservationId, refresh]);
   async function pay() {
     setBusy(true);
     setError("");

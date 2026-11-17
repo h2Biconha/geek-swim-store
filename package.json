@@ -18,6 +18,8 @@
     "backup:cloud:check": "node scripts/check-cloud-backup.mjs",
     "backup:cloud:restore-check": "node scripts/check-cloud-restore.mjs",
     "test:operations": "node scripts/check-operations.mjs",
+    "test:postgres": "node scripts/check-postgres.mjs",
+    "db:check": "node scripts/check-cloud-integrity.mjs",
     "test:shipping": "node scripts/check-shipping.mjs",
     "test:shipping:fixed": "node scripts/check-fixed-shipping.mjs",
     "test": "node scripts/check-all.mjs",
