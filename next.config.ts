@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_BUILD_DIR || ".next",
   cacheComponents: true,
   poweredByHeader: false,
+  images: { qualities: [75, 90] },
   async redirects() {
     return [{source: "/ritual-unboxing", destination: "/nossa-historia", permanent: false}];
   },

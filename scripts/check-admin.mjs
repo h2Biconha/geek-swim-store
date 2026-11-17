@@ -141,6 +141,17 @@ try {
   assert.equal((await upload(image, "image/png")).response.status, 401);
   const uploaded = await upload(image, "image/png", cookie); assert.equal(uploaded.response.status, 201);
   const media = await fetch(base + uploaded.data.url); assert.equal(media.status, 200); assert.equal(media.headers.get("content-type"), "image/webp"); assert.equal(media.headers.get("x-content-type-options"), "nosniff");
+  const smallMeta = await sharp(Buffer.from(await media.arrayBuffer())).metadata();
+  assert.equal(smallMeta.width, 24, "Não amplia artificialmente imagens pequenas");
+  assert.equal(smallMeta.height, 32);
+  const original = await sharp({ create: { width: 2400, height: 1800, channels: 3, background: "#de369f" } }).png().toBuffer();
+  const large = await upload(original, "image/png", cookie);
+  assert.equal(large.response.status, 201);
+  const retained = Buffer.from(await (await fetch(base + large.data.url)).arrayBuffer());
+  const retainedMeta = await sharp(retained).metadata();
+  assert.equal(retainedMeta.width, 2400, "Preserva resolução acima do limite antigo de 1800px");
+  assert.equal(retainedMeta.height, 1800);
+  assert.deepEqual(await sharp(retained).raw().toBuffer(), await sharp(original).raw().toBuffer(), "Conversão sem perda de pixels");
   // One product with named variations: photo links and exact choices survive checkout.
   const variantBody={...body,name:"Óculos com variações",slug:"oculos-variacoes-teste",category:"acessorios",visual:"glasses",fit:"accessory",selectionLabel:"Variação",sizes:["A1","A3","A5"],priceCents:9990,stock:null,status:"published",featuredRank:null,images:[uploaded.data.url],imageVariants:["A1"]};
   assert.equal((await request("/api/admin/products",{method:"POST",cookie,body:{...variantBody,imageVariants:["A2"]}})).response.status,400,"Rejeita foto vinculada a opção inexistente");

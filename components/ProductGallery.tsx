@@ -10,8 +10,8 @@ import ProductZoom from "./ProductZoom";
 import WishlistButton from "./WishlistButton";
 import { Maximize2 } from "lucide-react";
 
-function GalleryStudy({product,view,imageUrl,preload=false,expanded=false}:{product:Product;preload?:boolean;expanded?:boolean;view:Product["gallery"][number]["view"];imageUrl?:string}){
-  if(imageUrl)return <div className="gallery-study"><Image className="product-visual catalog-photo" src={imageUrl} alt={`${product.imageKind === "mockup" ? "Mockup de" : "Imagem de"} ${product.name}`} width={1600} height={1800} draggable={false} preload={preload} unoptimized={expanded} sizes={expanded ? "100vw" : "(max-width: 600px) 90vw, 50vw"}/></div>;
+function GalleryStudy({product,view,imageUrl,preload=false,expanded=false,thumbnail=false}:{product:Product;preload?:boolean;expanded?:boolean;thumbnail?:boolean;view:Product["gallery"][number]["view"];imageUrl?:string}){
+  if(imageUrl)return <div className="gallery-study"><Image className="product-visual catalog-photo" src={imageUrl} alt={`${product.imageKind === "mockup" ? "Mockup de" : "Imagem de"} ${product.name}`} width={1600} height={2000} draggable={false} preload={preload} quality={thumbnail ? 75 : 90} unoptimized={expanded} sizes={expanded ? "100vw" : thumbnail ? "96px" : "(max-width: 767px) 100vw, 50vw"}/></div>;
   if(view==="macro")return <div className="gallery-macro"><svg viewBox="0 0 240 180" aria-hidden="true"><defs><pattern id={`weave-${product.id}`} width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5M0 0V5" stroke="#d6d1c4" strokeWidth=".5"/></pattern></defs><rect width="240" height="180" fill={`url(#weave-${product.id})`}/><g transform="translate(24 33) scale(1.45)"><BrandMarkPaths primary="#111111" accent="#FF4D00"/></g></svg><span>{product.finish}</span></div>;
   return <div className={`gallery-study study-${view}`}>{view==="fit"&&<svg className="fit-silhouette" viewBox="0 0 440 600" aria-hidden="true"><circle cx="220" cy="60" r="32" fill="#d6d1c4"/><path d="M170 102H270L298 310 267 580H223L220 345 217 580H173L142 310Z" fill="#d6d1c4"/></svg>}<CatalogVisual product={product}/>{view==="back"&&<span className="view-disclaimer">Estudo de volume posterior · detalhes a confirmar</span>}</div>;
 }
@@ -34,12 +34,13 @@ export default function ProductGallery({product:original}:{product:Product}){
       {product.gallery.map((photo,i)=><button type="button" key={photo.id}
         aria-label={`Ver foto ${i + 1} de ${product.gallery.length}`} aria-pressed={activeIndex===i}
         onClick={()=>select(i)} data-track={`gallery:${photo.view}`}>
-        <GalleryStudy product={product} view={photo.view} imageUrl={photo.imageUrl}/>
+        <GalleryStudy product={product} view={photo.view} imageUrl={photo.imageUrl} thumbnail/>
       </button>)}
     </div>
     <p className="store-note">{product.imageUrl?(product.imageKind === "mockup" ? "Imagens ilustrativas. Cores e proporções podem variar na peça real." : "Consulte as medidas e a disponibilidade antes da reserva."):"Visualização ilustrativa. Detalhes finais disponíveis no atendimento."}</p>
     {zoom&&<Modal title="Fotos do produto" onClose={()=>setZoom(false)} className="gallery-zoom" initialFocusSelector=".product-zoom-viewport">
       <ProductZoom key={selected.id} label={`${product.name} — ${photoLabel}`} index={activeIndex} count={product.gallery.length}
+        onSelect={select}
         onPrevious={()=>select((activeIndex+product.gallery.length-1)%product.gallery.length)}
         onNext={()=>select((activeIndex+1)%product.gallery.length)}>
         <GalleryStudy product={product} view={selected.view} imageUrl={selected.imageUrl} expanded/>

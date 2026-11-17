@@ -4,7 +4,7 @@ import ProductVisual from "./ProductVisual";
 import Image from "next/image";
 
 export default function CatalogVisual({ product, preload = false, sizes = "(max-width: 600px) 45vw, (max-width: 1000px) 40vw, 33vw" }: { product: Product; preload?: boolean; sizes?: string }) {
-  if (product.imageUrl) return <Image className="product-visual catalog-photo" src={product.imageUrl} alt={product.name} width={640} height={720} preload={preload} sizes={sizes}/>;
+  if (product.imageUrl) return <Image className="product-visual catalog-photo" src={product.imageUrl} alt={product.name} width={800} height={1000} quality={90} preload={preload} sizes={sizes}/>;
   const kind = product.visual;
   if (["tee", "overshirt", "trousers", "cap", "bottle", "tote"].includes(kind)) {
     return <ProductVisual kind={kind}/>;

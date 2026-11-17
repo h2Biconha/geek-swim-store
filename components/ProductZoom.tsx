@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Minus, Plus, RotateCcw } from "lucide-react";
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 
 type Camera = { scale: number; x: number; y: number };
 type Point = { x: number; y: number };
@@ -9,16 +9,17 @@ type Gesture = { origin: Point; camera: Camera; distance: number; moved: boolean
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 const midpoint = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
-export default function ProductZoom({ children, label, index = 0, count = 1, onPrevious, onNext }: {
+export default function ProductZoom({ children, label, index = 0, count = 1, onPrevious, onNext, onSelect }: {
   children: ReactNode; label: string; index?: number; count?: number;
   onPrevious?: () => void; onNext?: () => void;
+  onSelect?: (index: number) => void;
 }) {
   const [scale, setScale] = useState(1);
   const viewport = useRef<HTMLDivElement>(null);
   const image = useRef<HTMLDivElement>(null);
   const camera = useRef<Camera>({ scale: 1, x: 0, y: 0 });
   const pointers = useRef(new Map<number, Point>());
-  const pointerType = useRef("mouse");
+  const followMouse = useRef(false);
   const gesture = useRef<Gesture | null>(null);
   const lastTap = useRef<{ time: number; point: Point } | null>(null);
   const instructionId = useId();
@@ -30,7 +31,7 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
     const ratio = photo?.naturalWidth && photo.naturalHeight ? photo.naturalWidth / photo.naturalHeight : box.width / box.height;
     const photoWidth = Math.min(box.width, box.height * ratio);
     const photoHeight = Math.min(box.height, box.width / ratio);
-    const s = Math.max(1, Math.min(4, next.scale));
+    const s = Math.max(1, Math.min(3, next.scale));
     const maxX = Math.max(0, (photoWidth * s - box.width) / 2);
     const maxY = Math.max(0, (photoHeight * s - box.height) / 2);
     const current = { scale: s, x: Math.max(-maxX, Math.min(maxX, next.x)), y: Math.max(-maxY, Math.min(maxY, next.y)) };
@@ -45,7 +46,7 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
   }
   function zoomTo(nextScale: number, point: Point = { x: 0, y: 0 }) {
     const previous = camera.current;
-    const s = Math.max(1, Math.min(4, nextScale));
+    const s = Math.max(1, Math.min(3, nextScale));
     const ratio = s / previous.scale;
     apply({ scale: s, x: point.x - (point.x - previous.x) * ratio, y: point.y - (point.y - previous.y) * ratio });
   }
@@ -61,6 +62,7 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
     element.focus({ preventScroll: true });
     function wheel(event: WheelEvent) {
       event.preventDefault();
+      followMouse.current = false;
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element!.clientHeight : 1);
       zoomTo(camera.current.scale * Math.exp(-delta * .002), local({ x: event.clientX, y: event.clientY }));
     }
@@ -74,7 +76,7 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
 
   function begin(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
-    pointerType.current = event.pointerType;
+    followMouse.current = false;
     pointers.current.set(event.pointerId, local({ x: event.clientX, y: event.clientY }));
     event.currentTarget.setPointerCapture(event.pointerId);
     event.currentTarget.dataset.dragging = String(camera.current.scale > 1);
@@ -82,6 +84,17 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
     if (pointers.current.size > 1) lastTap.current = null;
   }
   function move(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse" && !pointers.current.size && followMouse.current && camera.current.scale > 1) {
+      const box = viewport.current!.getBoundingClientRect();
+      const photo = image.current?.querySelector("img");
+      const ratio = photo?.naturalWidth && photo.naturalHeight ? photo.naturalWidth / photo.naturalHeight : box.width / box.height;
+      const width = Math.min(box.width, box.height * ratio), height = Math.min(box.height, box.width / ratio);
+      const point = local({ x: event.clientX, y: event.clientY });
+      const maxX = Math.max(0, (width * camera.current.scale - box.width) / 2);
+      const maxY = Math.max(0, (height * camera.current.scale - box.height) / 2);
+      apply({ scale: camera.current.scale, x: -Math.max(-1, Math.min(1, point.x * 2 / width)) * maxX, y: -Math.max(-1, Math.min(1, point.y * 2 / height)) * maxY });
+      return;
+    }
     if (!pointers.current.has(event.pointerId)) return;
     const point = local({ x: event.clientX, y: event.clientY });
     pointers.current.set(event.pointerId, point);
@@ -91,7 +104,7 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
     if (points.length > 1 && start.distance > 0) {
       start.moved = true;
       const center = midpoint(points[0], points[1]);
-      const s = Math.max(1, Math.min(4, start.camera.scale * distance(points[0], points[1]) / start.distance));
+      const s = Math.max(1, Math.min(3, start.camera.scale * distance(points[0], points[1]) / start.distance));
       const ratio = s / start.camera.scale;
       apply({ scale: s, x: center.x - (start.origin.x - start.camera.x) * ratio, y: center.y - (start.origin.y - start.camera.y) * ratio });
     } else if (points.length === 1) {
@@ -112,10 +125,14 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
       const dx = point.x - start.origin.x, dy = point.y - start.origin.y;
       if (start.camera.scale === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
         if (dx < 0) onNext?.(); else onPrevious?.();
+      } else if (event.pointerType === "mouse" && !start.moved) {
+        const nextScale = camera.current.scale > 1 ? 1 : 2;
+        zoomTo(nextScale, point);
+        followMouse.current = nextScale > 1;
       } else if (event.pointerType !== "mouse" && !start.moved) {
         const tap = lastTap.current;
         if (tap && Date.now() - tap.time < 320 && distance(point, tap.point) < 32) {
-          zoomTo(camera.current.scale > 1 ? 1 : 2.5, point);
+          zoomTo(camera.current.scale > 1 ? 1 : 2, point);
           lastTap.current = null;
         } else lastTap.current = { time: Date.now(), point };
       }
@@ -125,7 +142,9 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
   }
   function keyboard(event: KeyboardEvent<HTMLDivElement>) {
     const current = camera.current;
-    if (["+", "="].includes(event.key)) { event.preventDefault(); zoomTo(current.scale + .5); }
+    followMouse.current = false;
+    if (["Enter", " "].includes(event.key)) { event.preventDefault(); zoomTo(current.scale > 1 ? 1 : 2); }
+    else if (["+", "="].includes(event.key)) { event.preventDefault(); zoomTo(current.scale + .5); }
     else if (event.key === "-") { event.preventDefault(); zoomTo(current.scale - .5); }
     else if (event.key === "Home" || event.key === "0") { event.preventDefault(); apply({ scale: 1, x: 0, y: 0 }); }
     else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) {
@@ -138,23 +157,19 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
     <div ref={viewport} className="product-zoom-viewport" role="region" tabIndex={0}
       aria-label={`Imagem ampliada: ${label}`} aria-describedby={instructionId} data-zoomed={scale > 1}
       onDragStart={event => event.preventDefault()} onKeyDown={keyboard}
-      onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
-      onDoubleClick={event => { if (pointerType.current === "mouse") zoomTo(camera.current.scale > 1 ? 1 : 2.5, local({ x: event.clientX, y: event.clientY })); }}>
+      onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
       <div ref={image} className="product-zoom-image" onLoadCapture={() => apply(camera.current)}>{children}</div>
     </div>
-    <div className="product-zoom-toolbar" aria-label="Controles da imagem">
-      <div className="zoom-photo-navigation">
-        <button type="button" aria-label="Foto anterior" disabled={count < 2} onClick={onPrevious}><ChevronLeft size={20}/></button>
-        <span aria-live="polite">{index + 1} / {count}</span>
-        <button type="button" aria-label="Próxima foto" disabled={count < 2} onClick={onNext}><ChevronRight size={20}/></button>
-      </div>
-      <div className="zoom-magnification">
-        <button type="button" aria-label="Afastar imagem" disabled={scale <= 1} onClick={() => zoomTo(camera.current.scale - .5)}><Minus size={18}/></button>
-        <output aria-live="polite" aria-label="Nível de zoom">{Math.round(scale * 100)}%</output>
-        <button type="button" aria-label="Aproximar imagem" disabled={scale >= 4} onClick={() => zoomTo(camera.current.scale + .5)}><Plus size={18}/></button>
-        <button type="button" className="zoom-reset" aria-label="Restaurar imagem" onClick={() => apply({ scale: 1, x: 0, y: 0 })}><RotateCcw size={17}/></button>
-      </div>
+    {count > 1 && <>
+      <button type="button" className="zoom-side zoom-previous" aria-label="Foto anterior" onClick={onPrevious}><ChevronLeft size={22}/></button>
+      <button type="button" className="zoom-side zoom-next" aria-label="Próxima foto" onClick={onNext}><ChevronRight size={22}/></button>
+    </>}
+    <div className="zoom-photo-navigation" aria-label="Escolher foto ampliada">
+      {Array.from({ length: count }, (_, n) => <button key={n} type="button" aria-label={`Foto ${n + 1}`} aria-pressed={n === index} onClick={() => onSelect?.(n)}><span/></button>)}
+      <span className="zoom-photo-count sr-only" aria-live="polite">{index + 1} / {count}</span>
     </div>
-    <p id={instructionId} className="product-zoom-hint">Duplo toque ou roda do mouse para ampliar. Use dois dedos ou arraste para explorar.<span className="sr-only">No teclado: mais e menos ampliam, setas movem a imagem ou trocam a foto, zero restaura e Escape fecha.</span></p>
+    <button type="button" className="zoom-toggle" aria-label={scale > 1 ? "Ver imagem inteira" : "Ampliar detalhes"} onClick={() => { followMouse.current = false; zoomTo(camera.current.scale > 1 ? 1 : 2); }}>{scale > 1 ? <ZoomOut size={21}/> : <ZoomIn size={21}/>}</button>
+    <output className="sr-only" aria-live="polite" aria-label="Nível de zoom">{Math.round(scale * 100)}%</output>
+    <p id={instructionId} className="sr-only">Clique para ampliar e mova o mouse para explorar. No celular, use dois dedos para ampliar e arraste a foto, ou deslize para trocar. No teclado: Enter amplia, mais e menos ajustam o zoom, setas movem a imagem ou trocam a foto, zero restaura e Escape fecha.</p>
   </div>;
 }

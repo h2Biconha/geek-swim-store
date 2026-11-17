@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {return withStoreRequest(async(
       const source = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 20000000, animated: false });
       const meta = await source.metadata();
       if (!["jpeg", "png", "webp"].includes(meta.format || "")) throw new Error("Invalid format");
-      image = await source.rotate().resize({ width: 1800, height: 1800, fit: "inside", withoutEnlargement: true }).webp({ quality: 85 }).toBuffer();
+      image = await source.rotate().resize({ width: 3840, height: 3840, fit: "inside", withoutEnlargement: true }).webp({ lossless: true, effort: 4 }).toBuffer();
     } catch { throw new AccountError("Não foi possível ler esta imagem. Use um JPG, PNG ou WebP válido."); }
     const name = `${randomUUID()}.webp`;
     await saveMedia(name,image);
