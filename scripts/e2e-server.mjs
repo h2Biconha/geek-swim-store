@@ -9,6 +9,7 @@ const env = {
   NEXT_BUILD_DIR: ".next/browser-tests",
   DATABASE_URL: "",
   NETLIFY: "false",
+  GEEK_SWIM_TRUST_PROXY: "false",
   GEEK_SWIM_UPLOADS_PROVIDER: "local",
   GEEK_SWIM_SITE_ORIGIN: "http://127.0.0.1:3048",
   AUTH_BASE_URL: "",

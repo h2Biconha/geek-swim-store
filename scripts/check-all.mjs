@@ -20,6 +20,8 @@ try {
     NEXT_BUILD_DIR: buildDir,
     DATABASE_URL: "",
     NETLIFY: "false",
+    GEEK_SWIM_TRUST_PROXY: "false",
+    GEEK_SWIM_SECURE_COOKIE: "false",
     AUTH_BASE_URL: "",
     GOOGLE_CLIENT_ID: "",
     GOOGLE_CLIENT_SECRET: "",
