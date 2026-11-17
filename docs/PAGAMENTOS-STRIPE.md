@@ -10,14 +10,27 @@ Webhook de produção criado e ativo com checkout.session.completed e checkout.s
 
 O proprietário não dispõe de orçamento para domínio: manter geekswim-store.netlify.app. Não comprar domínio, contratar assinatura ou ampliar o plano da hospedagem.
 
+## Implementado, configurado, homologado e habilitado
+
+| Etapa | Situação registrada |
+| --- | --- |
+| Implementado | Checkout, assinatura, conferência de valores e idempotência cobertos por testes. |
+| Configurado | Endpoint e segredos live registrados na Netlify; interface de produção no modo Stripe. |
+| Homologado | Fluxos em teste validados. Entrega automática do webhook live e recebimentos ainda não comprovados. |
+| Habilitado para vender | Depende da disponibilidade da conta e de `STRIPE_PAYMENTS_ENABLED=true` no servidor. Interface visível não comprova esta condição. |
+
+Não há confirmação de venda ou repasse real neste documento.
+
 ## Fluxo implementado
 
 1. Cliente autenticado prepara o pedido com endereço e preços conferidos pelo servidor.
-2. A equipe confirma disponibilidade, frete e prazo; libera o total em **Pedidos e pagamentos** no painel. Frete grátis só é aplicado se o proprietário configurar essa política expressamente.
-3. Cliente abre **Continuar pagamento** na conta. O servidor cria ou reutiliza uma única Checkout Session Stripe por pedido, com preço total em BRL e cartão como método permitido.
+2. Com preços definidos e frete fixo escolhido (ou frete grátis configurado), o servidor libera o total automaticamente. Pedidos sem frete ou preços definidos continuam sem cobrança; não recebem um total fictício.
+3. Ao finalizar no checkout, o cliente é direcionado ao pagamento. O servidor cria ou reutiliza uma única Checkout Session Stripe por pedido, com preço total em BRL e cartão como método permitido. Se houver falha ou abandono, o cliente pode usar **Continuar pagamento** na conta sem criar outro pedido.
 4. Cliente paga na página hospedada pela Stripe. Dados de cartão não passam pela loja.
 5. O webhook valida a assinatura do corpo bruto e consulta a sessão diretamente na API Stripe. Confere sessão, pedido, cliente, moeda, valor e ambiente. Somente `payment_status=paid` confirma recebimento.
 6. Confirmação, auditoria e evento de integração ficam na mesma transação. Eventos repetidos não geram novo recebimento ou nova saída para automação. A outbox apenas persiste eventos; nenhum n8n foi configurado.
+
+A tela de pagamento e a área de pedidos consultam `/api/payments/status`. Para pedidos pendentes com sessão registrada, o servidor consulta diretamente a API autenticada Stripe, confere sessão, cliente, pedido, valor, BRL e ambiente e só registra pagamento quando `payment_status=paid`. Consulta e webhook usam a mesma confirmação transacional e idempotente. A tela atualiza a cada dez segundos enquanto visível. Falha na Stripe é informada e não vira confirmação fictícia.
 
 O retorno do navegador à loja não confirma pagamento. Cancelamento ou expiração encerra a sessão Stripe antes de liberar estoque. Uma sessão concluída impede o encerramento enquanto aguarda confirmação. Estado Stripe pago não é confirmado manualmente pelo painel quando o modo Stripe está ativo.
 
@@ -42,14 +55,14 @@ Chaves de produção devem ser enviadas exclusivamente às variáveis secretas d
 - Proprietário conclui a ativação e os dados de recebimento diretamente na Stripe. A conta já foi criada e o acesso Google confirmado.
 - Conferir na API/painel que pagamentos e recebimentos da conta estão habilitados, sem exigências bloqueantes.
 - Homologar com credenciais de teste: pagamento aprovado, recusado, abandonado, evento repetido e cancelamento. Verificar valor/frete, estoque, painel e conta do cliente. Testes locais com mocks não substituem essa homologação.
-- Criar endpoint e credenciais no ambiente live; configurar como segredos de produção, testar entrega assinada e só então habilitar o modo Stripe.
+- Endpoint e credenciais live já foram configurados conforme registro acima. Conferir sua validade e testar a entrega assinada antes de considerar as vendas homologadas; recriar somente em caso de rotação ou perda de acesso.
 - Não enviar pagamento real de teste ou movimentar dinheiro sem ação pessoal do proprietário.
 
 Planos padrão Stripe não têm mensalidade, mas há taxa por transação e eventuais outras tarifas, conforme https://stripe.com/br/pricing. Não anunciar pagamentos “sem taxa”. Pix automático e parcelamento não foram configurados; não exibir esses métodos como disponíveis.
 
 ## Validação técnica
 
-`npm test` inclui nove grupos, com testes Stripe de divergência de valor/moeda/cliente/ambiente, propriedade de pedido, criação/reutilização de sessão com API simulada, confirmação atômica, repetição de eventos, assinatura bruta/adulterada, autenticação, origem e bloqueio sem configuração. Testes usam bancos e dados temporários, sem cobrança real. Log privado: `.store/stripe-validation.log`.
+`npm test` inclui os grupos definidos em `scripts/check-all.mjs`, com testes Stripe de divergência de valor/moeda/cliente/ambiente, propriedade de pedido, criação/reutilização de sessão com API simulada, confirmação atômica, repetição de eventos, assinatura bruta/adulterada, autenticação, origem e bloqueio sem configuração. Testes usam bancos e dados temporários, sem cobrança real. Log privado: `.store/stripe-validation.log`.
 
 Homologação adicional com a API Stripe real, exclusivamente em teste e bancos locais temporários: chave e conta verificadas; criação/reutilização da Checkout Session com preço aprovado; valor e BRL conferidos; evento assinado que alega pagamento não confirma pedido quando a API informa unpaid; cancelamento encerra a sessão na Stripe. Nenhum dinheiro movimentado. Relatório anterior: output/infraestrutura/stripe-homologacao.json. A disponibilidade da conta e a entrega do webhook em produção precisam de verificação separada.
 

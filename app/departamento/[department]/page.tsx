@@ -11,7 +11,7 @@ const departments={
   infantil:{title:"Um universo para crescer junto.",description:"A próxima geração também faz parte da nossa história. Nossa linha infantil está em desenvolvimento, com modelagens próprias para essa fase."},
 };
 export function generateStaticParams(){return Object.keys(departments).map(department=>({department}));}
-export async function generateMetadata({params}:{params:Promise<{department:string}>}){const {department}=await params;return {title:`${department.charAt(0).toUpperCase()+department.slice(1)} — GEEK SWIM`};}
+export async function generateMetadata({params}:{params:Promise<{department:string}>}){const {department}=await params;return {alternates:{canonical:`/departamento/${department}`},title:`${department.charAt(0).toUpperCase()+department.slice(1)} — GEEK SWIM`};}
 async function DepartmentPageContent({params}:{params:Promise<{department:string}>}) {
   const {department}=await params;if(!(department in departments))notFound();
   const info=departments[department as keyof typeof departments];

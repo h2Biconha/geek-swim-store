@@ -1,0 +1,953 @@
+{
+  "version": "hotprint-2026-11-16-v1",
+  "observedAt": "2026-11-16T22:25:47.870Z",
+  "source": "https://hotprinti.com.br/USER103I4952/product/c013fd45-de8b-41c6-960c-af5eb8f92f2e/",
+  "method": "Maior cotação observada por UF/modalidade, arredondada para cima ao múltiplo de R$ 5. Não representa cotação exata de todos os CEPs.",
+  "parcel": {
+    "weightGrams": 1000,
+    "lengthCm": 36,
+    "widthCm": 26,
+    "heightCm": 5
+  },
+  "maxItems": 3,
+  "rates": {
+    "AC": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 14
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 10
+      }
+    },
+    "AL": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 7
+      }
+    },
+    "AM": {
+      "PAC": {
+        "priceCents": 8000,
+        "transitDays": 30
+      },
+      "SEDEX": {
+        "priceCents": 9500,
+        "transitDays": 15
+      }
+    },
+    "AP": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 19
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 15
+      }
+    },
+    "BA": {
+      "PAC": {
+        "priceCents": 3000,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 5000,
+        "transitDays": 6
+      }
+    },
+    "CE": {
+      "PAC": {
+        "priceCents": 5000,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 7000,
+        "transitDays": 7
+      }
+    },
+    "DF": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 10
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 6
+      }
+    },
+    "ES": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 7
+      }
+    },
+    "GO": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 7
+      }
+    },
+    "MA": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 13
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 9
+      }
+    },
+    "MG": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 7
+      }
+    },
+    "MS": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 7
+      }
+    },
+    "MT": {
+      "PAC": {
+        "priceCents": 3000,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 5000,
+        "transitDays": 8
+      }
+    },
+    "PA": {
+      "PAC": {
+        "priceCents": 3500,
+        "transitDays": 13
+      },
+      "SEDEX": {
+        "priceCents": 6500,
+        "transitDays": 9
+      }
+    },
+    "PB": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 7
+      }
+    },
+    "PE": {
+      "PAC": {
+        "priceCents": 5000,
+        "transitDays": 13
+      },
+      "SEDEX": {
+        "priceCents": 7000,
+        "transitDays": 7
+      }
+    },
+    "PI": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 7
+      }
+    },
+    "PR": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 6
+      }
+    },
+    "RJ": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 7
+      }
+    },
+    "RN": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 7
+      }
+    },
+    "RO": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 13
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 9
+      }
+    },
+    "RR": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 26
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 8
+      }
+    },
+    "RS": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 4500,
+        "transitDays": 8
+      }
+    },
+    "SC": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 11
+      },
+      "SEDEX": {
+        "priceCents": 3500,
+        "transitDays": 7
+      }
+    },
+    "SE": {
+      "PAC": {
+        "priceCents": 4000,
+        "transitDays": 13
+      },
+      "SEDEX": {
+        "priceCents": 7500,
+        "transitDays": 7
+      }
+    },
+    "SP": {
+      "PAC": {
+        "priceCents": 2500,
+        "transitDays": 10
+      },
+      "SEDEX": {
+        "priceCents": 2500,
+        "transitDays": 6
+      }
+    },
+    "TO": {
+      "PAC": {
+        "priceCents": 3500,
+        "transitDays": 12
+      },
+      "SEDEX": {
+        "priceCents": 6500,
+        "transitDays": 7
+      }
+    }
+  },
+  "samples": [
+    {
+      "state": "AC",
+      "city": "Rio Branco",
+      "postalCode": "69900060",
+      "observedAt": "2026-11-16T22:22:35.158Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 14
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 10
+        }
+      ]
+    },
+    {
+      "state": "AL",
+      "city": "Maceió",
+      "postalCode": "57020000",
+      "observedAt": "2026-11-16T22:22:35.695Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "AM",
+      "city": "Manaus",
+      "postalCode": "69005070",
+      "observedAt": "2026-11-16T22:22:39.791Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 25
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 8
+        }
+      ]
+    },
+    {
+      "state": "AP",
+      "city": "Macapá",
+      "postalCode": "68900073",
+      "observedAt": "2026-11-16T22:22:39.976Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 19
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 15
+        }
+      ]
+    },
+    {
+      "state": "CE",
+      "city": "Fortaleza",
+      "postalCode": "60060000",
+      "observedAt": "2026-11-16T22:22:43.693Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3006,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 6041,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "ES",
+      "city": "Vitória",
+      "postalCode": "29010001",
+      "observedAt": "2026-11-16T22:22:47.435Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "GO",
+      "city": "Goiânia",
+      "postalCode": "74003010",
+      "observedAt": "2026-11-16T22:22:51.197Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "MA",
+      "city": "São Luís",
+      "postalCode": "65010000",
+      "observedAt": "2026-11-16T22:22:52.037Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 13
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 9
+        }
+      ]
+    },
+    {
+      "state": "MS",
+      "city": "Campo Grande",
+      "postalCode": "79002070",
+      "observedAt": "2026-11-16T22:22:56.068Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "MT",
+      "city": "Cuiabá",
+      "postalCode": "78005000",
+      "observedAt": "2026-11-16T22:22:56.097Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2707,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 4726,
+          "transitDays": 8
+        }
+      ]
+    },
+    {
+      "state": "MG",
+      "city": "Belo Horizonte",
+      "postalCode": "30110000",
+      "observedAt": "2026-11-16T22:22:59.835Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 10
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "city": "Belém",
+      "postalCode": "66010000",
+      "observedAt": "2026-11-16T22:22:59.985Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3006,
+          "transitDays": 13
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 6041,
+          "transitDays": 9
+        }
+      ]
+    },
+    {
+      "state": "PB",
+      "city": "João Pessoa",
+      "postalCode": "58010000",
+      "observedAt": "2026-11-16T22:23:03.940Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "PR",
+      "city": "Curitiba",
+      "postalCode": "80020000",
+      "observedAt": "2026-11-16T22:23:03.985Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 10
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "PE",
+      "city": "Recife",
+      "postalCode": "50030000",
+      "observedAt": "2026-11-16T22:23:07.755Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3006,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 6041,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "PI",
+      "city": "Teresina",
+      "postalCode": "64000040",
+      "observedAt": "2026-11-16T22:23:07.783Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "RJ",
+      "city": "Rio de Janeiro",
+      "postalCode": "20040002",
+      "observedAt": "2026-11-16T22:23:11.545Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 10
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "RN",
+      "city": "Natal",
+      "postalCode": "59025010",
+      "observedAt": "2026-11-16T22:23:11.619Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "RS",
+      "city": "Porto Alegre",
+      "postalCode": "90010000",
+      "observedAt": "2026-11-16T22:23:15.392Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "RO",
+      "city": "Porto Velho",
+      "postalCode": "76801059",
+      "observedAt": "2026-11-16T22:23:15.462Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 13
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 9
+        }
+      ]
+    },
+    {
+      "state": "SC",
+      "city": "Florianópolis",
+      "postalCode": "88010000",
+      "observedAt": "2026-11-16T22:23:19.167Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "SP",
+      "city": "São Paulo",
+      "postalCode": "01001000",
+      "observedAt": "2026-11-16T22:23:22.927Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2061,
+          "transitDays": 10
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 1384,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "SE",
+      "city": "Aracaju",
+      "postalCode": "49010000",
+      "observedAt": "2026-11-16T22:23:23.762Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 13
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "TO",
+      "city": "Palmas",
+      "postalCode": "77001002",
+      "observedAt": "2026-11-16T22:23:27.880Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3006,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 6041,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "SP",
+      "city": "Campinas",
+      "postalCode": "13010000",
+      "observedAt": "2026-11-16T22:23:27.933Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2061,
+          "transitDays": 10
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 1384,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "MG",
+      "city": "Juiz de Fora",
+      "postalCode": "36010000",
+      "observedAt": "2026-11-16T22:23:31.751Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "SP",
+      "city": "Ribeirão Preto",
+      "postalCode": "14010000",
+      "observedAt": "2026-11-16T22:23:31.766Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2061,
+          "transitDays": 10
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 2436,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "RJ",
+      "city": "Petrópolis",
+      "postalCode": "25620000",
+      "observedAt": "2026-11-16T22:23:35.739Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "PR",
+      "city": "Londrina",
+      "postalCode": "86010000",
+      "observedAt": "2026-11-16T22:23:35.764Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "RS",
+      "city": "Santa Maria",
+      "postalCode": "97010000",
+      "observedAt": "2026-11-16T22:23:39.601Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2472,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 4375,
+          "transitDays": 8
+        }
+      ]
+    },
+    {
+      "state": "PE",
+      "city": "Caruaru",
+      "postalCode": "55002000",
+      "observedAt": "2026-11-16T22:23:43.328Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 4784,
+          "transitDays": 13
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 6732,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "GO",
+      "city": "Anápolis",
+      "postalCode": "75020010",
+      "observedAt": "2026-11-16T22:23:47.034Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "CE",
+      "city": "Juazeiro do Norte",
+      "postalCode": "63010000",
+      "observedAt": "2026-11-16T22:23:47.161Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 4784,
+          "transitDays": 12
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 6732,
+          "transitDays": 7
+        }
+      ]
+    },
+    {
+      "state": "AM",
+      "city": "Parintins",
+      "postalCode": "69151000",
+      "observedAt": "2026-11-16T22:23:51.406Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 7525,
+          "transitDays": 30
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 9150,
+          "transitDays": 15
+        }
+      ]
+    },
+    {
+      "state": "RR",
+      "city": "Boa Vista",
+      "postalCode": "69301350",
+      "observedAt": "2026-11-16T22:25:15.673Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 3579,
+          "transitDays": 26
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 7027,
+          "transitDays": 8
+        }
+      ]
+    },
+    {
+      "state": "BA",
+      "city": "Salvador",
+      "postalCode": "41219620",
+      "observedAt": "2026-11-16T22:25:15.678Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2707,
+          "transitDays": 11
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 4726,
+          "transitDays": 6
+        }
+      ]
+    },
+    {
+      "state": "DF",
+      "city": "Brasília",
+      "postalCode": "70301000",
+      "observedAt": "2026-11-16T22:25:19.776Z",
+      "services": [
+        {
+          "name": "PAC",
+          "priceCents": 2430,
+          "transitDays": 10
+        },
+        {
+          "name": "SEDEX",
+          "priceCents": 3414,
+          "transitDays": 6
+        }
+      ]
+    }
+  ]
+}

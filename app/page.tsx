@@ -1,3 +1,4 @@
+export const metadata = { alternates: { canonical: "/" } };
 import {ArrowUpRight} from "lucide-react";
 import EditorialHeading from "@/components/EditorialHeading";
 import Link from "next/link";

@@ -94,7 +94,7 @@ Registros: `.react-bits-backup/mission-2/responsive-qa.json` e capturas em `publ
 
 ## Arquivos desta missão
 
-Novos: `app/refinement.css`, `components/CampaignArtwork.tsx`, `components/EditorialHeading.tsx`, `components/ScrollReveal.tsx`, `components/ScrollReveal.css`, este relatório e as duas capturas.
+Novos: `app/storefront.css`, `components/CampaignArtwork.tsx`, `components/EditorialHeading.tsx`, `components/ScrollReveal.tsx`, `components/ScrollReveal.css`, este relatório e as duas capturas.
 
 Alterados: `app/layout.tsx`, `app/page.tsx`, `app/nossa-historia/page.tsx`, `app/colecoes/[slug]/page.tsx`, `app/departamento/[department]/page.tsx`, `app/produto/[slug]/page.tsx`, `components/Hero.tsx`, `components/PageIntro.tsx`, `components/SpotlightCard.tsx`, `README.md`, `docs/REACT-BITS.md`. O Next acrescentou os caminhos dos diretórios de build/dev ao `tsconfig.json`.
 

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Collection from "@/components/Collection";
 import PageIntro from "@/components/PageIntro";
 export function generateStaticParams(){return [{slug:"solar-mode"},{slug:"verao-natal-brasil"},{slug:"essenciais"}];}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;return {title:slug==="solar-mode"?"SOLAR MODE — GEEK SWIM":slug==="essenciais"?"Essenciais — GEEK SWIM":"Drop 01: Verão & Natal Brasil — GEEK SWIM"};}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;return {alternates:{canonical:`/colecoes/${slug}`},title:slug==="solar-mode"?"SOLAR MODE — GEEK SWIM":slug==="essenciais"?"Essenciais — GEEK SWIM":"Drop 01: Verão & Natal Brasil — GEEK SWIM"};}
 async function CollectionPageContent({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;if(!["solar-mode","verao-natal-brasil","essenciais"].includes(slug))notFound();
   if(slug === "verao-natal-brasil") permanentRedirect("/colecoes/solar-mode");

@@ -4,7 +4,7 @@ import { NextRequest,NextResponse } from "next/server";
 import { readCatalog } from "@/lib/server/catalog";
 import { assistantTopics,forbiddenInstruction,localIntent,replyForIntent,type StoreIntent } from "@/lib/store-assistant";
 import { assertOrigin,failure } from "@/lib/server/auth-http";
-const limits=new Map<string,{count:number;expires:number}>();
+import {rateLimit,sessionProfile} from "@/lib/server/accounts";
 async function respond(intent:StoreIntent,mode:"openai"|"knowledge"="knowledge"){return NextResponse.json(replyForIntent(intent,mode,(await readCatalog())),{headers:{"Cache-Control":"no-store"}});}
 function outputText(value:unknown):string {
   if(!value||typeof value!=="object"||!("output" in value)||!Array.isArray(value.output))return "";
@@ -20,16 +20,19 @@ export async function POST(request:NextRequest){return withStoreRequest(async()=
     if(Number(request.headers.get("content-length")||0)>8192)return NextResponse.json({error:"Envie uma pergunta curta."},{status:413});
     const payload:unknown=await readJson(request,8192);
     if(!payload||typeof payload!=="object"||!("message" in payload)||typeof payload.message!=="string"||!payload.message.trim()||payload.message.length>600)return NextResponse.json({error:"Escreva uma pergunta de até 600 caracteres."},{status:400});
-    const key=clientKey(request);const now=Date.now();
-    const previous=limits.get(key);const bucket=previous&&previous.expires>now?previous:{count:0,expires:now+60000};
-    if(bucket.count>=20)return NextResponse.json({error:"Vamos com calma: tente novamente em um minuto."},{status:429});
-    bucket.count++;limits.set(key,bucket);if(limits.size>10000)for(const [id,limit]of limits)if(limit.expires<now)limits.delete(id);
+    const address=clientKey(request);
+    const customer=await sessionProfile(request.cookies.get("geek_swim_session")?.value);
+    await rateLimit("assistant:global",200,60000);
+    if(address!=="shared")await rateLimit("assistant:address:"+address,20,60000);
+    if(customer)await rateLimit("assistant:customer:"+customer.id,20,60000);
     const message=payload.message.trim();
     const contextId="productId" in payload&&typeof payload.productId==="string"&&products.some(product=>product.id===payload.productId)?payload.productId:"";
     const fallback=localIntent(message,contextId,products);
     if(forbiddenInstruction(message))return (await respond({topic:"outside",productId:""}));
     const apiKey=process.env.OPENAI_API_KEY;
     if(!apiKey)return (await respond(fallback));
+    // A durable daily ceiling bounds paid-model use across all instances.
+    try{await rateLimit("assistant:model:"+new Date().toISOString().slice(0,10),1000,86400000);}catch{return await respond(fallback);}
     try{
       const response=await fetch("https://api.openai.com/v1/responses",{
         method:"POST",headers:{"Authorization":`Bearer ${apiKey}`,"Content-Type":"application/json"},signal:AbortSignal.timeout(12000),

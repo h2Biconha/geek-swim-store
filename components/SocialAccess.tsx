@@ -1,4 +1,5 @@
 "use client";
+import "@/app/account.css";
 import { useEffect,useState } from "react";
 
 export type SocialIdentity={provider:"google"|"apple";name:string;email:string};

@@ -1,0 +1,12 @@
+BEGIN;
+CREATE TABLE IF NOT EXISTS geekswim.password_resets(token_hash TEXT PRIMARY KEY,customer_id TEXT NOT NULL,password_hash TEXT NOT NULL,email TEXT NOT NULL,expires_at BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS geekswim.operational_jobs(id TEXT PRIMARY KEY,owner TEXT NOT NULL,expires_at BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS geekswim.stripe_checkout_intents(reservation_id TEXT PRIMARY KEY,customer_id TEXT NOT NULL,payload TEXT NOT NULL,total_cents BIGINT NOT NULL,created_at BIGINT NOT NULL);
+CREATE INDEX IF NOT EXISTS attempts_expiry ON geekswim.attempts(expires_at);
+CREATE INDEX IF NOT EXISTS outbox_pending ON geekswim.automation_outbox(created_at) WHERE delivered_at IS NULL;
+CREATE INDEX IF NOT EXISTS password_resets_expiry ON geekswim.password_resets(expires_at);
+ALTER TABLE geekswim.password_resets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE geekswim.operational_jobs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE geekswim.stripe_checkout_intents ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON geekswim.password_resets,geekswim.operational_jobs,geekswim.stripe_checkout_intents FROM PUBLIC,anon,authenticated;
+COMMIT;

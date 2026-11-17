@@ -49,3 +49,6 @@ next-env.d.ts
 
 # Safe environment template
 !.env.example
+
+/playwright-report/
+/test-results/

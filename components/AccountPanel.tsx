@@ -1,4 +1,5 @@
 "use client";
+import "@/app/account.css";
 import {productSelectionLabel} from "@/lib/product-selection";
 import CustomerOrders from "./CustomerOrders";
 import CustomerPassword from "./CustomerPassword";
@@ -45,7 +46,7 @@ function WishlistRow({product}:{product:Product}){
 function LoginForm({initialEmail="",socialOptions}:{initialEmail?:string;socialOptions?:ReactNode}){
  const {login}=useAuth();const {setOpen}=useCart();const [email,setEmail]=useState(initialEmail);const [password,setPassword]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);
  async function submit(event:FormEvent){event.preventDefault();setBusy(true);setError("");try{await login(email,password);if(new URLSearchParams(location.search).get("continuar")==="reserva")setOpen(true);}catch(error){setError(error instanceof Error?error.message:"Não foi possível entrar.");}finally{setBusy(false);}}
- return <form className="account-form login-form" onSubmit={submit}>{socialOptions}<label>Seu e-mail<input required type="email" autoComplete="username" value={email} onChange={event=>{setEmail(event.target.value);setError("");}}/></label><PasswordField label="Sua senha" value={password} onChange={value=>{setPassword(value);setError("");}} login/>{error&&<p className="form-error" role="alert">{error}</p>}<button disabled={busy} className="button button-ink" data-track="account:login">{busy?"Entrando...":"Entrar na minha conta"}</button><Link className="text-link" href="/atendimento">Precisa de ajuda para acessar? ↗</Link></form>;
+ return <form className="account-form login-form" onSubmit={submit}>{socialOptions}<label>Seu e-mail<input required type="email" autoComplete="username" value={email} onChange={event=>{setEmail(event.target.value);setError("");}}/></label><PasswordField label="Sua senha" value={password} onChange={value=>{setPassword(value);setError("");}} login/>{error&&<p className="form-error" role="alert">{error}</p>}<button disabled={busy} className="button button-ink" data-track="account:login">{busy?"Entrando...":"Entrar na minha conta"}</button><Link className="text-link" href="/recuperar-senha">Esqueci minha senha ↗</Link></form>;
 }
 export default function AccountPanel({passwordChanged=false}:{passwordChanged?:boolean}){
   const products = useCatalog();

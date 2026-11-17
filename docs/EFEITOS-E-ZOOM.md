@@ -16,7 +16,7 @@ Os efeitos de hover são limitados a dispositivos com ponteiro preciso e prefer�
 
 ## Arquivos
 
-Novos: `components/AnimatedContent.tsx`, `components/ProductZoom.tsx`, `app/effects.css`, este relatório e `public/previews/zoom-effects-mobile.jpg`.
+Novos: `components/AnimatedContent.tsx`, `components/ProductZoom.tsx`, `app/storefront.css`, este relatório e `public/previews/zoom-effects-mobile.jpg`.
 
 Alterados: `components/ProductGallery.tsx`, `components/EditorialReveal.tsx`, `app/layout.tsx`, `docs/REACT-BITS.md`. O Next acrescentou os caminhos gerados de `.next/zoom-effects` ao `tsconfig.json`.
 

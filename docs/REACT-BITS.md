@@ -148,7 +148,7 @@ A primeira tentativa de build no sandbox não progrediu; foi interrompida, e o b
 
 - Configuração: `.gitignore`, `package.json`, `package-lock.json`, `components.json`, `tsconfig.json` (includes gerados pelo Next).
 - Código: `components/FadeContent.tsx`, `components/SpotlightCard.tsx`, `components/SpotlightCard.css`, `components/EditorialReveal.tsx`, `lib/use-motion-preference.ts`, `lib/utils.ts`.
-- Páginas/estilos: `app/page.tsx`, `app/nossa-historia/page.tsx`, `app/ritual-unboxing/page.tsx`, `app/interactions.css`.
+- Páginas/estilos: `app/page.tsx`, `app/nossa-historia/page.tsx`, `app/ritual-unboxing/page.tsx`, `app/storefront.css`.
 - Verificação/documentação: `scripts/check-react-bits-mcp.mjs`, `docs/REACT-BITS.md`, `docs/REACT-BITS-LICENSE.md`, `README.md`, `public/previews/react-bits-desktop.jpg` (registro visual local).
 - Fora do projeto: `C:/Users/henri/.codex/config.toml` e seu backup.
 

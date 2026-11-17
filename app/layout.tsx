@@ -3,6 +3,7 @@ import "./pix.css";
 import { Suspense } from "react";
 import SkipToContent from "@/components/SkipToContent";
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site-url";
 import localFont from "next/font/local";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
@@ -14,11 +15,8 @@ import { CatalogProvider } from "@/context/CatalogContext";
 import { getCatalogProducts } from "@/lib/server/catalog";
 import "./globals.css";
 import "./responsive.css";
+import "./storefront.css";
 import "./account.css";
-import "./interactions.css";
-import "./refinement.css";
-import "./effects.css";
-import "./solar-campaign.css";
 
 const displayFont = localFont({
   src: "../public/fonts/space-grotesk-latin.woff2",
@@ -34,6 +32,7 @@ const bodyFont = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: "GEEK SWIM — SOLAR MODE & Essenciais",
   description:
     "Identidade geek, presença absoluta. Streetwear oversized, objetos de assinatura. Conheça o universo GEEK SWIM.",
@@ -54,10 +53,29 @@ export default async function RootLayout({
   return (
     <html
       lang="pt-BR"
+      data-scroll-behavior="smooth"
       className={`${displayFont.variable} ${bodyFont.variable}`}
     >
       <body>
-        <CatalogProvider products={catalog}><AuthProvider><CartProvider><AnalyticsProvider><SkipToContent/><Suspense fallback={<div className="nav-placeholder"/>}><Navbar/></Suspense>{children}<Suspense fallback={null}><StoreChrome><Footer/><SupportWidget/></StoreChrome></Suspense></AnalyticsProvider></CartProvider></AuthProvider></CatalogProvider>
+        <CatalogProvider products={catalog}>
+          <AuthProvider>
+            <CartProvider>
+              <AnalyticsProvider>
+                <SkipToContent />
+                <Suspense fallback={<div className="nav-placeholder" />}>
+                  <Navbar />
+                </Suspense>
+                {children}
+                <Suspense fallback={null}>
+                  <StoreChrome>
+                    <Footer />
+                    <SupportWidget />
+                  </StoreChrome>
+                </Suspense>
+              </AnalyticsProvider>
+            </CartProvider>
+          </AuthProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

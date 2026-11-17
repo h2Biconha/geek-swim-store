@@ -3,7 +3,7 @@ import EditorialReveal from "@/components/EditorialReveal";
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import PageIntro from "@/components/PageIntro";
-export const metadata={title:"Nossa História — GEEK SWIM"};
+export const metadata={alternates:{canonical:"/nossa-historia"},title:"Nossa História — GEEK SWIM"};
 export default function StoryPage(){return <main id="conteudo" className="section-wrap story-page"><PageIntro breadcrumbs={[{label:"Nossa História"}]} eyebrow="NOSSA HISTÓRIA / O ENCONTRO DE DOIS MUNDOS" title="Repertório para vestir. Liberdade para viver." description="A GEEK SWIM nasce de uma vontade: dar à cultura que faz parte da nossa vida o cuidado, a presença e a linguagem das grandes casas de moda contemporânea."/>
   <div className="story-symbol"><BrandLogo showText={false} size="xl"/><span className="micro">PRECISÃO DIGITAL / FLUIDEZ BRASILEIRA</span></div>
   <section className="editorial-columns"><span className="eyebrow">01 / GEEK ENCONTRA SWIM</span><div><EditorialHeading>Entre a precisão e o movimento.</EditorialHeading><p>Geek é repertório. São universos, histórias, estratégias e referências que carregamos para além de uma tela. Swim é a leveza do verão brasileiro: o caimento solto, o encontro que se estende e a liberdade de ocupar o próprio espaço.</p><p>Unimos esses dois mundos para sair das estampas genéricas e construir uma linguagem própria. O detalhe reconhecível, o corte contemporâneo e uma identidade que pode estar em qualquer lugar.</p></div></section>

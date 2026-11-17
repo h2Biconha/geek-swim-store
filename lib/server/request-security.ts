@@ -1,11 +1,16 @@
 import "server-only";
 import { AccountError } from "./errors";
+import { isIP } from "node:net";
 
 // Trust forwarded addresses only behind a proxy that replaces client headers.
 export function clientKey(request: Request): string {
-  return process.env.GEEK_SWIM_TRUST_PROXY === "true"
-    ? (request.headers.get("x-forwarded-for")?.split(",")[0]?.trim().slice(0,80) || "shared")
-    : "shared";
+  // Netlify sets and sanitizes this header. Never trust it outside that runtime.
+  const address = process.env.NETLIFY === "true"
+    ? request.headers.get("x-nf-client-connection-ip")?.trim()
+    : process.env.GEEK_SWIM_TRUST_PROXY === "true"
+      ? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+      : undefined;
+  return address && isIP(address) ? address : "shared";
 }
 
 export async function readBody(request: Request, limit: number): Promise<Buffer> {

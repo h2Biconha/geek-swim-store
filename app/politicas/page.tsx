@@ -3,6 +3,7 @@ import PageIntro from "@/components/PageIntro";
 import PoliciesPanel from "@/components/PoliciesPanel";
 
 export const metadata = {
+  alternates: { canonical: "/politicas" },
   title: "Políticas da Loja — GEEK SWIM",
   description: "Informações de reservas, entregas, trocas e privacidade da GEEK SWIM.",
 };

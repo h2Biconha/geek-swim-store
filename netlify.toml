@@ -1,11 +1,12 @@
 [build]
-  command = "npm run build"
+  command = "npm run verify:deploy"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "24"
   GEEK_SWIM_UPLOADS_PROVIDER = "supabase"
   SUPABASE_STORAGE_BUCKET = "geekswim-media"
+  GEEK_SWIM_SHIPPING_MODE = "fixed"
   NEXT_PUBLIC_CHECKOUT_MODE = "reservation"
 
 [context.production.environment]

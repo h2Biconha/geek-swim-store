@@ -3,14 +3,16 @@ import { createContext,useCallback,useContext,useEffect,useState,type ReactNode 
 import { useLocalState } from "@/lib/local-state";
 import { type Address } from "@/lib/customer";
 import { track } from "@/lib/analytics";
+import type {OrderShipping} from "@/lib/shipping";
 export type CustomerProfile={id:string;name:string;email:string;whatsapp:string;cpf:string;address:Address;giftAddress?:Address;ownedProductIds?:string[]};
-export type LocalReservation={id:string;createdAt:string;items:{productId:string;name:string;size:string;quantity:number;giftNote?:string;unitPriceCents?:number|null}[];status:"request_prepared"|"paid"|"preparing"|"shipped"|"completed"|"cancelled"|"expired";expiresAt?:string;paidAt?:string;updatedAt?:string;intent:string;deliveryAddress?:Address;requestKey?:string};
+export type LocalReservation={id:string;createdAt:string;items:{productId:string;name:string;size:string;quantity:number;giftNote?:string;unitPriceCents?:number|null}[];status:"request_prepared"|"paid"|"preparing"|"shipped"|"completed"|"cancelled"|"expired";expiresAt?:string;paidAt?:string;updatedAt?:string;intent:string;deliveryAddress?:Address;requestKey?:string;shipping?:OrderShipping};
+type ReservationInput=Omit<LocalReservation,"id"|"createdAt"|"status"|"shipping">&{shippingServiceCode?:string;shippingTableVersion?:string;shippingPriceCents?:number};
 export type SupportTicket={id:string;createdAt:string;topic:string;message:string;status:"prepared"};
 type AccountState={
   profile:CustomerProfile|null;loading:boolean;wishlist:string[];reservations:LocalReservation[];tickets:SupportTicket[];
   saveProfile:(profile:Omit<CustomerProfile,"id">,password?:string)=>Promise<void>;
   login:(email:string,password:string)=>Promise<void>;signOut:()=>Promise<void>;toggleWishlist:(id:string)=>void;
-  addReservation:(reservation:Omit<LocalReservation,"id"|"createdAt"|"status">)=>Promise<string>;
+  addReservation:(reservation:ReservationInput)=>Promise<string>;
   addTicket:(topic:string,message:string)=>string;refresh:()=>Promise<void>;
   updateCollection:(productIds:string[])=>Promise<void>;
   completeSocialProfile:(profile:Omit<CustomerProfile,"id">)=>Promise<void>;
@@ -42,7 +44,7 @@ export function AuthProvider({children}:{children:ReactNode}){
   async function login(email:string,password:string){const data=await api("/api/auth/login","POST",{email,password});setProfile(data.profile);identity(data.profile.id);setLoading(false);const history=await api("/api/reservations");setReservations(history.reservations);}
   async function signOut(){await api("/api/auth/logout","POST",{});setProfile(null);setReservations([]);identity(null);}
   function toggleWishlist(id:string){setWishlist(current=>{const list=Array.isArray(current)?current:[];return list.includes(id)?list.filter(item=>item!==id):[...list,id];});}
-  async function addReservation(input:Omit<LocalReservation,"id"|"createdAt"|"status">){const data=await api("/api/reservations","POST",input);setReservations(current=>[data.reservation,...current]);return data.reservation.id as string;}
+  async function addReservation(input:ReservationInput){const data=await api("/api/reservations","POST",input);setReservations(current=>[data.reservation,...current]);return data.reservation.id as string;}
   function addTicket(topic:string,message:string){const id="GS-C-"+crypto.randomUUID().slice(0,8).toUpperCase();setTickets(current=>[{id,topic,message,status:"prepared",createdAt:new Date().toISOString()},...(Array.isArray(current)?current:[])].slice(0,100) as SupportTicket[]);return id;}
   return <AccountContext.Provider value={{profile,loading,wishlist,reservations,tickets,saveProfile,login,signOut,toggleWishlist,addReservation,addTicket,refresh,updateCollection,completeSocialProfile}}>{children}</AccountContext.Provider>;
 }

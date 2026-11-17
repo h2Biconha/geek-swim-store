@@ -14,9 +14,20 @@
     "test:cart": "node scripts/check-cart.mjs",
     "backup": "node scripts/backup-store.mjs",
     "backup:check": "node scripts/check-backup.mjs",
+    "backup:cloud": "node scripts/backup-cloud.mjs",
+    "backup:cloud:check": "node scripts/check-cloud-backup.mjs",
+    "backup:cloud:restore-check": "node scripts/check-cloud-restore.mjs",
+    "test:operations": "node scripts/check-operations.mjs",
+    "test:shipping": "node scripts/check-shipping.mjs",
+    "test:shipping:fixed": "node scripts/check-fixed-shipping.mjs",
     "test": "node scripts/check-all.mjs",
     "test:site": "node scripts/check-site.mjs",
-    "test:stripe": "node scripts/check-stripe.mjs"
+    "test:stripe": "node scripts/check-stripe.mjs",
+    "test:e2e": "playwright test",
+    "test:configuration": "node --experimental-strip-types scripts/check-configuration.mjs",
+    "format:core": "prettier --write lib/server/accounts.ts lib/server/store-database.ts lib/server/stripe-payments.ts components/admin/AdminPanel.tsx",
+    "test:analytics": "node scripts/check-analytics.mjs",
+    "verify:deploy": "npm run lint && npm test && npx tsc --noEmit && npm run build"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -33,6 +44,7 @@
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
@@ -42,6 +54,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsqr": "^1.4.0",
+    "prettier": "^3.10.1",
     "shadcn": "^4.23.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

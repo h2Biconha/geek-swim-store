@@ -4,6 +4,7 @@ import {resolve,join,relative,isAbsolute} from "node:path";
 import {createHash} from "node:crypto";
 
 if(existsSync(".env.local"))process.loadEnvFile(".env.local");
+if(process.env.DATABASE_URL)throw new Error("Operação cloud detectada. Use npm run backup:cloud para copiar PostgreSQL e Storage.");
 const accounts=resolve(process.env.GEEK_SWIM_DATABASE_PATH||".store/geek-swim.sqlite"),catalog=resolve(process.env.GEEK_SWIM_CATALOG_DATABASE_PATH||".store/catalog.sqlite"),uploads=resolve(process.env.GEEK_SWIM_UPLOADS_PATH||".store/uploads");
 const folder=resolve(".store/backups",new Date().toISOString().replace(/[:.]/g,"-")),insideUploads=relative(uploads,folder);
 if(!insideUploads.startsWith("..")&&!isAbsolute(insideUploads))throw new Error("O backup não pode ficar dentro das imagens de origem.");

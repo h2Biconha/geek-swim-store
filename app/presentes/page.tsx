@@ -1,7 +1,7 @@
 import { getCatalogProducts } from "@/lib/server/catalog";
 import PageIntro from "@/components/PageIntro";
 import CatalogBrowser from "@/components/CatalogBrowser";
-export const metadata={title:"Presenteie Sem Erro — GEEK SWIM"};
+export const metadata={alternates:{canonical:"/presentes"},title:"Presenteie Sem Erro — GEEK SWIM"};
 export default async function GiftsPage(){
   const products = await getCatalogProducts();
   const featured=["gs-016","gs-018","gs-021","gs-001"];

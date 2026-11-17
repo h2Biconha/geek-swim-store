@@ -37,6 +37,17 @@ async function releaseStock(db:StoreDatabase,alias:string,id:string){
   (await db.prepare("UPDATE order_stock SET released=1 WHERE reservation_id=?").run(id));
 }
 export async function transitionOrder(db:StoreDatabase,id:string,status:OrderStatus,actor:string,customerId?:string){
+  const releasing=status==="cancelled"||status==="expired";
+  const payments=await import("./stripe-payments");
+  let closedReference:string|null=null;
+  if(releasing){
+    // Authorize before touching a remote payment, including on invalid transitions.
+    const source=await db.prepare("SELECT customer_id,payload FROM reservations WHERE id=?").get(id);
+    if(!source||(customerId&&source.customer_id!==customerId))throw new AccountError("Pedido não encontrado.",404);
+    if(JSON.parse(String(source.payload)).status!=="request_prepared")throw new AccountError("Esta mudança de estado não está disponível.",409);
+    if(customerId&&status!=="cancelled")throw new AccountError("Operação não permitida.",403);
+    closedReference=await payments.closeStripeBeforeRelease(id);
+  }
   const alias=(await inventoryAlias(db));(await db.exec("BEGIN IMMEDIATE"));try{
     const row=(await db.prepare("SELECT customer_id,payload FROM reservations WHERE id=?").get(id));
     if(!row||(customerId&&row.customer_id!==customerId))throw new AccountError("Pedido não encontrado.",404);
@@ -50,7 +61,7 @@ export async function transitionOrder(db:StoreDatabase,id:string,status:OrderSta
       if(!quote)throw new AccountError("Defina o total antes de confirmar o pagamento.");
     }
     if(status==="cancelled"||status==="expired"){
-      await (await import("./stripe-payments")).closeStripeBeforeRelease(id);
+      if(await payments.stripePaymentReference(id)!==closedReference)throw new AccountError("Pagamento atualizado durante o cancelamento. Tente novamente.",409);
       await releaseStock(db,alias,id);
     }
     order.status=status;order.updatedAt=new Date().toISOString();

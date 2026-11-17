@@ -1,15 +1,15 @@
-# Checkout próprio GeekSwim
+# Checkout GeekSwim
 
-Implementado em 14/11/2026. Página `/checkout`, acessível por **Finalizar compra** na sacola.
+Atualizado em 16/11/2026. Implementação local; a publicação e a validação live são etapas separadas.
 
-- Identidade visual da marca, layout em duas colunas no desktop e resumo antes dos dados em celular.
-- Login dentro da página, cadastro existente com retorno ao checkout e sacola preservada.
-- Seleção de endereço salvo ou preenchimento de endereço de entrega com validação e consulta de CEP existente. O endereço é validado novamente no servidor e salvo na reserva, sem alterar o perfil.
-- Resumo de itens, quantidades editáveis, total em centavos e frete grátis conforme configuração autorizada pelo proprietário.
-- Pix com QR Code, valor exato e Copia e Cola após finalizar; pedido e endereço visíveis no painel administrativo.
-- Seleções sem preço completo não geram cobrança; alterações na seleção/endereço invalidam a exibição do Pix anterior na tela. O pedido anterior continua no histórico.
-- Envio repetido por cliques simultâneos bloqueado na interface enquanto a requisição está em andamento. Não foi implementida idempotência de requisições entre sessões ou após perda de resposta de rede.
+O cliente entra na conta, escolhe produtos e entrega e usa **Finalizar e pagar com cartão**. Produtos com preço cadastrado e frete fixo validado (ou frete grátis autorizado) geram total automaticamente no servidor. A página abre a Stripe sem exigir liberação manual no painel. Cestas sem cotação não recebem um frete fictício.
 
-O checkout não cobra cartões, não coleta número/CVV e não confirma pagamentos automaticamente. Integração com adquirente/PSP e notificações bancárias autenticadas continuam pendentes. Não foi executada transferência ou pagamento nos testes desta entrega. A sacola não é apagada automaticamente ao gerar o Pix porque ainda não existe confirmação bancária.
+O pedido é salvo antes de abrir o pagamento. Falhas de rede ou abandono permitem retomá-lo na conta. A chave da solicitação e a idempotência da sessão evitam pedidos e cobranças duplicados. Número de cartão e CVV são preenchidos na Stripe.
 
-Validação: build `.next/own-checkout`, ESLint, TypeScript, teste de administração/reserva/Pix com frete grátis, endereço válido persistido e endereço inválido recusado. Navegação sacola → checkout verificada no navegador. Desktop de 1350 px em duas colunas, mobile de 392 px sem transbordamento horizontal; console sem erros. Valores e conta visíveis na prévia são dados de teste já presentes no ambiente local.
+A tela de pagamento e a conta consultam o servidor a cada dez segundos quando visíveis. Para um pedido pendente com sessão Stripe, o servidor busca o estado na API oficial, confere identidade e total e registra pago somente após confirmação. O webhook continua ativo como caminho complementar. Repetições registram uma única confirmação e um único evento de integração.
+
+O acompanhamento inclui pagamento, preparação, envio e conclusão. Os status de logística dependem da atualização da equipe; não há integração automática com o painel Hotprint. E-mails não são enviados sem provedor configurado.
+
+Testes usam bancos temporários e API Stripe simulada: abertura automática, total com frete, retomada, pagamento pendente/pago, divergência de valor, isolamento entre clientes e duplicidade entre consulta e webhook. Nenhum pagamento real é feito. Consulte [Stripe](PAGAMENTOS-STRIPE.md) para os requisitos de ativação em produção.
+
+Validação local: build, lint, TypeScript, 14 grupos de testes e quatro cenários de navegador em build de produção aprovados. A suíte de catálogo apresentou uma falha intermitente na recuperação de produto arquivado em uma execução; passou na execução final. A validação não comprova cobrança ou repasse live.

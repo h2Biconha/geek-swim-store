@@ -24,9 +24,9 @@ export async function loginAdmin(email: unknown, password: unknown, address: str
   const now = Date.now();
   (await db.prepare("DELETE FROM admin_attempts WHERE expires_at<?").run(now));
   for (const identifier of [`address:${address}`, `email:${normalized}`]) {
-    const key = digest(identifier), attempts = (await db.prepare("SELECT count,expires_at FROM admin_attempts WHERE key=?").get(key));
-    if (attempts && Number(attempts.expires_at) > now && Number(attempts.count) >= 8) throw new AccountError("Muitas tentativas. Aguarde 15 minutos.", 429);
-    (await db.prepare("INSERT INTO admin_attempts VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN admin_attempts.expires_at>? THEN admin_attempts.count+1 ELSE 1 END,expires_at=CASE WHEN admin_attempts.expires_at>? THEN admin_attempts.expires_at ELSE ? END").run(key, now + 900000, now, now, now + 900000));
+    const key = digest(identifier);
+    const attempts=await db.prepare("INSERT INTO admin_attempts VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN admin_attempts.expires_at>? THEN admin_attempts.count+1 ELSE 1 END,expires_at=CASE WHEN admin_attempts.expires_at>? THEN admin_attempts.expires_at ELSE ? END RETURNING count").get(key, now + 900000, now, now, now + 900000);
+    if(Number(attempts?.count)>8)throw new AccountError("Muitas tentativas. Aguarde 15 minutos.",429);
   }
   const row = (await db.prepare("SELECT id,email,password_hash FROM admin_accounts WHERE email=?").get(normalized));
   const stored = row ? String(row.password_hash) : `${"0".repeat(32)}:${"0".repeat(128)}`;

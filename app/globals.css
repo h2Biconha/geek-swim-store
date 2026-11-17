@@ -2043,6 +2043,10 @@ textarea { resize:vertical; }
 .shipping-calculator .button { min-height:42px; font-size:10px; padding:0 16px; }
 .shipping-calculator>p { width:100%; font-size:11px; line-height:1.8; color:#c33b00; }
 .shipping-result { width:100%; font-size:12px; border:1px solid #D6D1C4; padding:15px; background:#EDEAE2; }
+.shipping-calculator>.shipping-policy-note { color:var(--muted,#5a5852); }
+.shipping-result>.shipping-option { display:flex; flex-direction:row; align-items:center; gap:12px; padding-block:12px; cursor:pointer; font-size:12px; }
+.shipping-result>.shipping-option>span { flex:1; }
+.shipping-result>.shipping-option>input { width:auto; margin:0; padding:0; accent-color:var(--orange,#ff4d00); }
 .shipping-result>div { display:flex; justify-content:space-between; gap:15px; padding-top:12px; }
 .shipping-result p { margin-top:15px; font-size:9px; line-height:1.9; color:#5a5852; }
 .account-page { padding-bottom:75px; }
