@@ -10,7 +10,7 @@
   NEXT_PUBLIC_CHECKOUT_MODE = "reservation"
   # This value is the public canonical site URL, intentionally emitted in sitemap/SEO.
   # Keep scanning enabled for database credentials, Stripe keys and all other secrets.
-  SECRETS_SCAN_OMIT_KEYS = "GEEK_SWIM_SITE_ORIGIN"
+  SECRETS_SCAN_OMIT_KEYS = "GEEK_SWIM_SITE_ORIGIN,AUTH_BASE_URL"
 
 [context.production.environment]
   NEXT_PUBLIC_CHECKOUT_MODE = "stripe"
