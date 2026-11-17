@@ -9,12 +9,14 @@ type Gesture = { origin: Point; camera: Camera; distance: number; moved: boolean
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 const midpoint = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
-export default function ProductZoom({ children, label, index = 0, count = 1, onPrevious, onNext, onSelect }: {
+export default function ProductZoom({ children, label, previewSrc, index = 0, count = 1, onPrevious, onNext, onSelect }: {
   children: ReactNode; label: string; index?: number; count?: number;
+  previewSrc?: string;
   onPrevious?: () => void; onNext?: () => void;
   onSelect?: (index: number) => void;
 }) {
   const [scale, setScale] = useState(1);
+  const [ready, setReady] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
   const image = useRef<HTMLDivElement>(null);
   const camera = useRef<Camera>({ scale: 1, x: 0, y: 0 });
@@ -155,11 +157,15 @@ export default function ProductZoom({ children, label, index = 0, count = 1, onP
   }
   return <div className="product-zoom">
     <div ref={viewport} className="product-zoom-viewport" role="region" tabIndex={0}
-      aria-label={`Imagem ampliada: ${label}`} aria-describedby={instructionId} data-zoomed={scale > 1}
+      aria-label={`Imagem ampliada: ${label}`} aria-describedby={instructionId} aria-busy={Boolean(previewSrc) && !ready} data-zoomed={scale > 1}
       onDragStart={event => event.preventDefault()} onKeyDown={keyboard}
       onPointerDown={begin} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
-      <div ref={image} className="product-zoom-image" onLoadCapture={() => apply(camera.current)}>{children}</div>
+      <div ref={image} className="product-zoom-image" onLoadCapture={() => { setReady(true); apply(camera.current); }}>
+        {previewSrc && !ready && <div className="product-zoom-preview" aria-hidden="true" style={{backgroundImage:`url(${JSON.stringify(previewSrc)})`}}/>}
+        {children}
+      </div>
     </div>
+    {previewSrc && !ready && <span className="zoom-loading" role="status"><span className="sr-only">Carregando foto em alta resolução</span></span>}
     {count > 1 && <>
       <button type="button" className="zoom-side zoom-previous" aria-label="Foto anterior" onClick={onPrevious}><ChevronLeft size={22}/></button>
       <button type="button" className="zoom-side zoom-next" aria-label="Próxima foto" onClick={onNext}><ChevronRight size={22}/></button>

@@ -16,6 +16,10 @@ test("galeria de fotos, clique para ampliar, cursor e gestos", async ({ page }, 
   }).toBeCloseTo(1.25, 1);
   await thumbnails.nth(1).click();
   await expect(thumbnails.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  let releaseOriginal!: () => void;
+  const originalGate = new Promise<void>(resolve => { releaseOriginal = resolve; });
+  const originalPattern = '**' + product.gallery[1].imageUrl;
+  await page.route(originalPattern, async route => { await originalGate; await route.continue(); });
   await main.click();
   const dialog = page.getByRole('dialog', { name: 'Fotos do produto' });
   await expect(dialog).toBeVisible();
@@ -23,7 +27,14 @@ test("galeria de fotos, clique para ampliar, cursor e gestos", async ({ page }, 
   const output = dialog.getByLabel('Nível de zoom');
   const image = viewer.locator('.product-zoom-image');
   await expect(output).toHaveText('100%');
+  try {
+    await expect(viewer).toHaveAttribute('aria-busy', 'true');
+    await expect(viewer.locator('.product-zoom-preview')).toBeVisible();
+  } finally { releaseOriginal(); }
   await expect.poll(() => viewer.locator('img').evaluate(img => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(viewer).toHaveAttribute('aria-busy', 'false');
+  await expect(viewer.locator('.product-zoom-preview')).toHaveCount(0);
+  await page.unroute(originalPattern);
   const bounds = (await viewer.boundingBox())!;
   expect(bounds.height).toBeGreaterThan(page.viewportSize()!.height * .95);
   const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
