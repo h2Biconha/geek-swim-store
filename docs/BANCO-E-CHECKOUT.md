@@ -20,6 +20,8 @@ Ao receber do servidor um pedido pago, a sacola retira somente as quantidades e 
 
 O checkout não reutiliza uma solicitação já paga ou encerrada para uma nova compra. O total e o frete continuam validados no servidor. Confirmações Pix e Stripe atualizam a conta antes de reconciliar a sacola.
 
+O catálogo do servidor agora é lido por requisição, com reaproveitamento dentro da mesma renderização. Não há mais cache global que retenha um produto arquivado após sua recuperação. O teste exige o nome e o preço atuais já na primeira consulta depois de publicar ou recuperar a peça. O shell visual continua sendo pré-renderizado e o conteúdo aguarda a consulta ao banco em uma fronteira Suspense.
+
 ## Comandos
 
 ```powershell

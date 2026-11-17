@@ -7,7 +7,7 @@ import {tmpdir} from "node:os";
 import ts from "typescript";
 import Stripe from "stripe";
 const root=process.cwd(),require=createRequire(import.meta.url);
-const nextPaths=new Map(["next/cache","next/navigation"].map(name=>[name,pathToFileURL(require.resolve(name)).href]));
+const nextPaths=new Map(["next/cache","next/navigation","next/server"].map(name=>[name,pathToFileURL(require.resolve(name)).href]));
 registerHooks({
  resolve(specifier,context,next){
   if(specifier==="server-only")return {url:"data:text/javascript,export{}",shortCircuit:true};

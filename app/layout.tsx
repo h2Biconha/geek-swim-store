@@ -44,12 +44,36 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+async function StoreProviders({ children }: { children: React.ReactNode }) {
+  const catalog = await getCatalogProducts();
+  return (
+    <CatalogProvider products={catalog}>
+      <AuthProvider>
+        <CartProvider>
+          <AnalyticsProvider>
+            <SkipToContent />
+            <Suspense fallback={<div className="nav-placeholder" />}>
+              <Navbar />
+            </Suspense>
+            {children}
+            <Suspense fallback={null}>
+              <StoreChrome>
+                <Footer />
+                <SupportWidget />
+              </StoreChrome>
+            </Suspense>
+          </AnalyticsProvider>
+        </CartProvider>
+      </AuthProvider>
+    </CatalogProvider>
+  );
+}
+
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const catalog = await getCatalogProducts();
   return (
     <html
       lang="pt-BR"
@@ -57,25 +81,18 @@ export default async function RootLayout({
       className={`${displayFont.variable} ${bodyFont.variable}`}
     >
       <body>
-        <CatalogProvider products={catalog}>
-          <AuthProvider>
-            <CartProvider>
-              <AnalyticsProvider>
-                <SkipToContent />
-                <Suspense fallback={<div className="nav-placeholder" />}>
-                  <Navbar />
-                </Suspense>
-                {children}
-                <Suspense fallback={null}>
-                  <StoreChrome>
-                    <Footer />
-                    <SupportWidget />
-                  </StoreChrome>
-                </Suspense>
-              </AnalyticsProvider>
-            </CartProvider>
-          </AuthProvider>
-        </CatalogProvider>
+        <Suspense
+          fallback={
+            <>
+              <div className="nav-placeholder" />
+              <main className="section-wrap" aria-busy="true">
+                <p role="status">Carregando a loja…</p>
+              </main>
+            </>
+          }
+        >
+          <StoreProviders>{children}</StoreProviders>
+        </Suspense>
       </body>
     </html>
   );

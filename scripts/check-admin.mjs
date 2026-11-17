@@ -80,11 +80,8 @@ try {
   assert.equal((await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, origin: "https://other.invalid", body: { ...body, version: product.version } })).response.status, 403);
   const published = await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, body: { ...body, version: product.version, status: "published" } });
   assert.equal(published.response.status, 200); product = published.data.product;
-  // Route Handler revalidation regenerates the page on the next visit. Allow a
-  // bounded regeneration interval on shared CI runners; still require the restored price.
-  const restoredDeadline=Date.now()+10000;
-  do{html=await(await fetch(base+"/produto/produto-teste-admin",{cache:"no-store"})).text();if(html.includes("Produto de Teste Admin")&&html.includes("129,90"))break;await new Promise(resolve=>setTimeout(resolve,100));}while(Date.now()<restoredDeadline);
-  assert.ok(html.includes("Produto de Teste Admin")&&html.includes("129,90"),"Produto recuperado e preço correto devem voltar ao HTML público em até 10 segundos.");
+  html=await(await fetch(base+"/produto/produto-teste-admin",{cache:"no-store"})).text();
+  assert.ok(html.includes("Produto de Teste Admin")&&html.includes("129,90"),"A primeira consulta após publicação deve refletir o produto e preço atuais.");
   const publicCatalog=await(await fetch(base+"/api/catalog")).json();
   assert.equal(publicCatalog.products.find(item=>item.id===product.id).priceCents,12990);
   assert.equal(publicCatalog.products[0].id,product.id,"Destaque 1 deve aparecer primeiro");
@@ -166,7 +163,8 @@ try {
   const archived = (await request("/api/admin/products", { cookie })).data.products.find(item => item.id === product.id);
   const recovered = await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, body: { ...body, status: "published", version: archived.version } });
   assert.equal(recovered.response.status, 200);
-  for(let retry=0;retry<20;retry++){html=await(await fetch(base+"/produto/produto-teste-admin")).text();if(html.includes("Produto de Teste Admin")&&html.includes("129,90"))break;await new Promise(resolve=>setTimeout(resolve,50));} assert.ok(html.includes("Produto de Teste Admin") && html.includes("129,90"));
+  html=await(await fetch(base+"/produto/produto-teste-admin",{cache:"no-store"})).text();
+  assert.ok(html.includes("Produto de Teste Admin")&&html.includes("129,90"),"A primeira consulta após recuperação deve refletir o produto e preço atuais.");
   assert.equal((await request(`/api/admin/products/${product.id}`, { method: "DELETE", cookie, body: { version: recovered.data.product.version } })).response.status, 200);
   // Metrics are aggregated privately; duplicate views and administrator traffic do not inflate them.
   assert.equal((await request("/api/admin/analytics")).response.status,401);
