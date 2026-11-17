@@ -47,4 +47,4 @@ npm run test:e2e
 
 Recuperação de senha por e-mail e notificações externas continuam desativadas sem remetente/provedor configurado. Backup automático periódico e cópia em outro destino protegido não foram configurados. Os backups manuais e a restauração desta entrega foram efetivamente executados. Não há integração automática de pedidos com a Hotprint.
 
-A publicação deve preservar o verificador de segredos. A única exclusão adicionada é `GEEK_SWIM_SITE_ORIGIN`: a URL pública, intencionalmente presente em canonical/sitemap. Banco, chaves Stripe e os demais valores privados continuam sob verificação.
+A publicação preserva o verificador de segredos. As exclusões são `GEEK_SWIM_SITE_ORIGIN` e `AUTH_BASE_URL`: ambas representam a URL pública, encontrada pelo scanner no canonical/sitemap e na documentação pública. Banco, chaves Stripe e os demais valores privados continuam sob verificação.
