@@ -122,7 +122,13 @@ try {
   assert.equal((await request("/api/reservations/"+ref+"/cancel",{method:"POST",cookie:anotherCookie})).response.status,404);
   assert.equal((await request("/api/admin/orders/"+ref,{method:"PATCH",cookie:customerCookie,body:{status:"paid",paymentVerified:true}})).response.status,401);
   assert.equal((await request("/api/admin/orders/"+ref,{method:"PATCH",cookie,body:{status:"paid"}})).response.status,400);
-  for(const status of ["paid","preparing","shipped","completed"]){const changed=await request("/api/admin/orders/"+ref,{method:"PATCH",cookie,body:{status,paymentVerified:true}});assert.equal(changed.response.status,200,JSON.stringify(changed.data));}
+  for(const status of ["paid","preparing","shipped","completed"]){
+    if(status==="shipped"){
+      const invalid=await request("/api/admin/orders/"+ref,{method:"PATCH",cookie,body:{status,trackingCode:"https://other.invalid"}});assert.equal(invalid.response.status,400);
+    }
+    const changed=await request("/api/admin/orders/"+ref,{method:"PATCH",cookie,body:{status,paymentVerified:true,...(status==="shipped"?{trackingCode:"aa123456789br"}:{})}});assert.equal(changed.response.status,200,JSON.stringify(changed.data));
+    if(status==="shipped"){assert.equal(changed.data.order.tracking.code,"AA123456789BR");assert.equal(changed.data.order.tracking.carrier,"Correios");}
+  }
   const settled=await request("/api/payments/pix?reservationId="+ref,{cookie:customerCookie});assert.equal(settled.data.state,"completed");assert.equal(settled.data.payload,undefined);
   assert.equal((await request("/api/admin/orders/"+ref,{method:"PATCH",cookie,body:{status:"paid",paymentVerified:true}})).response.status,409);
   assert.equal((await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, body: { ...body, priceCents: -1, version: product.version } })).response.status, 400);

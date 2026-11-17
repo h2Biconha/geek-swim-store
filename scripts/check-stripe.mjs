@@ -52,7 +52,8 @@ await withStoreRequest(async()=>{
  const saved=JSON.parse(String((await db.prepare("SELECT payload FROM reservations WHERE id=?").get(order.id)).payload));
  assert.equal(saved.status,"paid");assert(saved.paidAt);
  assert.equal((await db.prepare("SELECT * FROM order_audit WHERE order_id=?").all(order.id)).length,1);
- assert.equal((await db.prepare("SELECT * FROM automation_outbox").all()).length,1);
+ assert.equal((await db.prepare("SELECT * FROM automation_outbox WHERE event_type='order.paid'").all()).length,1);
+ assert.equal((await db.prepare("SELECT * FROM automation_outbox WHERE event_type='email.order_update'").all()).length,1);
  assert.equal((await db.prepare("SELECT * FROM stripe_events").all()).length,2);
  await assert.rejects(()=>createStripeCheckout(order.id,"customer-test"),e=>e.status===503);
  const payable={...order,id:"GS-8765DCBA",deliveryAddress:{cep:"01001000",street:"Praça da Sé",number:"1",neighborhood:"Sé",city:"São Paulo",state:"SP"}};

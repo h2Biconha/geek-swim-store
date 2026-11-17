@@ -3,6 +3,7 @@ import AnalyticsPreference from "./AnalyticsPreference";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { policySections } from "@/data/policies";
+import { merchant } from "@/data/merchant";
 
 export default function PoliciesPanel() {
   const params = useSearchParams();
@@ -13,6 +14,7 @@ export default function PoliciesPanel() {
     )}</nav>
     <section className="policy-content" aria-labelledby="policy-title" key={section.id}>
       <span className="eyebrow">GEEK SWIM / {section.label.toUpperCase()}</span>
+      <p>{merchant.legalName} · CNPJ {merchant.cnpj}<br/>{merchant.address}</p>
       <h2 id="policy-title">{section.title}</h2><p className="policy-intro">{section.intro}</p>
       {section.blocks.map((block,index) => <article key={block.title}><span className="policy-number">{String(index+1).padStart(2,"0")}</span><div><h3>{block.title}</h3><p>{block.text}</p></div></article>)}
       {section.id==="privacidade"&&<AnalyticsPreference/>}

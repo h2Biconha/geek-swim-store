@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { orderLabels } from "@/lib/order-status";
 import { formatMoney } from "@/lib/cart-totals";
+import { CORREIOS_TRACKING_URL } from "@/lib/order-tracking";
 export default function CustomerOrders() {
   const { reservations, tickets, refresh } = useAuth(),
     [error, setError] = useState(""),
@@ -160,6 +161,14 @@ export default function CustomerOrders() {
                 {order.deliveryAddress.number} · {order.deliveryAddress.city}/
                 {order.deliveryAddress.state}
               </p>
+            )}
+            {order.tracking && (
+              <div aria-label="Rastreamento da entrega">
+                <p>Correios · Código de rastreio: <strong>{order.tracking.code}</strong></p>
+                <p>Enviado em {new Date(order.tracking.shippedAt).toLocaleDateString("pt-BR")}.</p>
+                <a className="text-link" href={CORREIOS_TRACKING_URL} target="_blank" rel="noopener noreferrer">Acompanhar nos Correios ↗</a>
+                <p>Use o código acima no site dos Correios. As primeiras atualizações podem aparecer após o processamento da postagem.</p>
+              </div>
             )}
             {order.status === "request_prepared" && (
               <>

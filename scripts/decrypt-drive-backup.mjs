@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createDecipheriv } from 'node:crypto';
+import { resolve } from 'node:path';
+const [archive,output]=process.argv.slice(2);
+if(!archive||!output)throw Error('Informe o arquivo .gsbackup e o destino .tar.gz novo.');
+const bytes=readFileSync(resolve(archive)),key=readFileSync(resolve('.store/backup-encryption.key'));
+if(bytes.subarray(0,9).toString()!=='GSBACKUP1'||key.length!==32)throw Error('Arquivo ou chave inválidos.');
+const decipher=createDecipheriv('aes-256-gcm',key,bytes.subarray(9,21));decipher.setAuthTag(bytes.subarray(21,37));
+const restored=Buffer.concat([decipher.update(bytes.subarray(37)),decipher.final()]);
+writeFileSync(resolve(output),restored,{mode:0o600,flag:'wx'});
+console.log('Backup autenticado e descriptografado. Extraia e execute backup:cloud:check antes de restaurar em base descartável.');

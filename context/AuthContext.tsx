@@ -11,6 +11,7 @@ import { useLocalState } from "@/lib/local-state";
 import { type Address } from "@/lib/customer";
 import { track } from "@/lib/analytics";
 import type { OrderShipping } from "@/lib/shipping";
+import type { OrderTracking } from "@/lib/order-tracking";
 export type CustomerProfile = {
   id: string;
   name: string;
@@ -47,6 +48,7 @@ export type LocalReservation = {
   deliveryAddress?: Address;
   requestKey?: string;
   shipping?: OrderShipping;
+  tracking?: OrderTracking;
 };
 type ReservationInput = Omit<
   LocalReservation,

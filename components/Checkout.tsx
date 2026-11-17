@@ -329,8 +329,6 @@ function CheckoutOrder({ profile }: { profile: CustomerProfile }) {
               : service
                 ? `Frete ${service.name}: ${formatMoney(service.priceCents)}.`
                 : "Calcule e escolha a entrega acima. Pedidos maiores precisam de confirmação."}{" "}
-            A produção leva de 5 a 8 dias úteis, mais o transporte dos Correios.
-            Sem taxa extra de embalagem.
           </p>
         </section>
         <section className="checkout-section">

@@ -38,6 +38,8 @@ test("busca, tamanho, sacola, login, pagamento automático e acompanhamento", as
   await page.getByPlaceholder("Camiseta, bordado, copo...").fill("Heavy");
   await page.locator(".search-results a").first().click();
   await expect(page.locator(".product-page")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("08150-000");
+  await expect(page.locator("body")).not.toContainText("Sem taxa extra de embalagem");
   expect(
     catalogRequests,
     "SSR não deve provocar uma segunda consulta imediata",
@@ -150,6 +152,10 @@ test("busca, tamanho, sacola, login, pagamento automático e acompanhamento", as
   await expect(
     page.getByRole("button", { name: "Abrir sacola, 1 itens", exact: true }),
   ).toBeVisible();
+  paidSession.reservations = paidSession.reservations.map((order: {id: string}) => ({...order,status:"shipped",tracking:{carrier:"Correios",code:"AA123456789BR",shippedAt:new Date().toISOString()}}));
+  await page.reload({waitUntil:"domcontentloaded"});
+  await expect(page.getByLabel("Rastreamento da entrega")).toContainText("AA123456789BR");
+  await expect(page.getByRole("link",{name:"Acompanhar nos Correios ↗"})).toHaveAttribute("href","https://rastreamento.correios.com.br/app/index.php");
 });
 
 test("SEO público e isolamento das áreas privadas", async ({

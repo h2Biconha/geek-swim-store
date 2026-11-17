@@ -1,4 +1,5 @@
 import "server-only";
+import { queueOrderEmail } from "./order-notifications";
 import Stripe from "stripe";
 import { accountDatabase, customerOrder } from "./accounts";
 import { customerQuote } from "./pix-quotes";
@@ -293,6 +294,7 @@ export async function recordStripePayment(
           Date.now(),
         );
     }
+    await queueOrderEmail(db, order);
     await db
       .prepare("INSERT INTO stripe_events VALUES(?,?,?)")
       .run(eventId, session.id, Date.now());
