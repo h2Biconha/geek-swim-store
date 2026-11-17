@@ -209,7 +209,10 @@ export async function transitionOrder(
     throw error;
   }
 }
-export async function expireOrders(db: StoreDatabase) {
+export async function expireOrders(
+  db: StoreDatabase,
+  transition: typeof transitionOrder = transitionOrder,
+) {
   await inventoryAlias(db);
   for (const row of await db
     .prepare(
@@ -223,10 +226,18 @@ export async function expireOrders(db: StoreDatabase) {
       Date.parse(order.expiresAt) < Date.now()
     )
       try {
-        await transitionOrder(db, String(row.id), "expired", "system:expiry");
+        await transition(db, String(row.id), "expired", "system:expiry");
       } catch (error) {
-        if (!(error instanceof AccountError && error.status === 409))
-          throw error;
+        if (error instanceof AccountError && error.status === 409) continue;
+        // Expiry runs on account/catalog/checkout requests. A provider outage
+        // must not make those unrelated requests fail or release unpaid holds
+        // without first closing the remote payment. Leave the order intact and
+        // retry on the next pass; stop this batch to avoid repeated slow calls.
+        console.error("Order expiration deferred", {
+          orderId: String(row.id),
+          errorName: error instanceof Error ? error.name : "UnknownError",
+        });
+        break;
       }
   }
 }

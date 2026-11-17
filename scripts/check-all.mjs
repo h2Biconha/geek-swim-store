@@ -68,6 +68,7 @@ try {
     "admin",
     "nova",
     "stripe",
+    "expiry",
     "operations",
     "shipping",
     "fixed-shipping",
