@@ -9,8 +9,11 @@ test("galeria de fotos, clique para ampliar, cursor e gestos", async ({ page }, 
   await expect(page.locator('.gallery-thumbnails')).toHaveText('');
   await expect(thumbnails.first().locator('img')).toHaveAttribute('sizes', '96px');
   const main = page.locator('.gallery-main');
-  const photoBox = await main.boundingBox();
-  expect(photoBox!.height / photoBox!.width).toBeCloseTo(1.25, 1);
+  await expect(main).toBeVisible();
+  await expect.poll(async () => {
+    const box = await main.boundingBox();
+    return box ? box.height / box.width : 0;
+  }).toBeCloseTo(1.25, 1);
   await thumbnails.nth(1).click();
   await expect(thumbnails.nth(1)).toHaveAttribute('aria-pressed', 'true');
   await main.click();
