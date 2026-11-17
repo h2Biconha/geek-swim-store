@@ -178,3 +178,65 @@ test("SEO público e isolamento das áreas privadas", async ({
     .textContent();
   expect(JSON.parse(data || "{}")["@type"]).toBe("Product");
 });
+
+test("cadastro pela interface retorna ao checkout e troca de senha permite novo acesso", async ({ page }, testInfo) => {
+  page.setDefaultTimeout(15_000);
+  const email = `signup-${testInfo.project.name}@example.invalid`;
+  const password = "Cadastro-browser-2026!";
+  const nextPassword = "Senha-nova-browser-2026!";
+  const cpfDigits = (testInfo.project.name === "mobile" ? "263000002" : "263000001").split("").map(Number);
+  for (let length = 9; length < 11; length++) {
+    const remainder = cpfDigits.reduce((sum, digit, index) => sum + digit * (length + 1 - index), 0) % 11;
+    cpfDigits.push(remainder < 2 ? 0 : 11 - remainder);
+  }
+  await page.route("https://viacep.com.br/ws/**", route => route.fulfill({ json: {
+    cep: "01001-000", logradouro: "Praça da Sé", bairro: "Sé", localidade: "São Paulo", uf: "SP",
+  } }));
+  await page.goto("/produto/camiseta-heavy-oversized-boxy", { waitUntil: "domcontentloaded" });
+  await page.locator(".visible-size-grid").getByRole("button", { name: "M", exact: true }).click();
+  await page.getByRole("button", { name: /Adicionar à sacola/ }).click();
+  await page.getByRole("link", { name: /Finalizar compra/ }).click();
+  await page.getByRole("link", { name: "Criar minha conta ↗" }).click();
+  await expect(page).toHaveURL(/\/conta\?continuar=checkout$/);
+  const registration = page.locator(".registration-form");
+  await registration.getByLabel("Nome completo", { exact: true }).fill("Cliente Cadastro Teste");
+  await registration.getByLabel("E-mail", { exact: true }).fill(email);
+  await registration.getByLabel("WhatsApp com DDD", { exact: true }).fill("11999999999");
+  await registration.locator('input[name="cpf"]').fill(cpfDigits.join(""));
+  await registration.getByRole("button", { name: "Continuar", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Onde seu próximo capítulo chega?" })).toBeVisible();
+  const postal = registration.locator('input[name="cep"]');
+  await postal.fill("01001-000");
+  await postal.press("Tab");
+  await expect(page.getByLabel("Rua / Avenida", { exact: true })).toHaveValue("Praça da Sé");
+  await page.getByLabel("Número (ou s/n)", { exact: true }).fill("1");
+  await page.getByRole("button", { name: "Continuar", exact: true }).click();
+  await page.getByLabel("Crie sua senha", { exact: true }).fill(password);
+  await page.getByLabel("Confirme sua senha", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Criar minha conta", exact: true }).click();
+  await expect(page).toHaveURL(/\/checkout$/);
+  await expect(page.getByRole("complementary", { name: "Resumo do pedido" })).toContainText("Heavy");
+  await expect(page.getByRole("heading", { name: "Onde seu universo chega?" })).toBeVisible();
+
+  await page.goto("/conta?aba=security", { waitUntil: "domcontentloaded" });
+  await page.getByText("Trocar minha senha", { exact: true }).click();
+  await page.getByLabel("Senha atual", { exact: true }).fill("incorreta");
+  await page.getByLabel("Nova senha", { exact: true }).fill(nextPassword);
+  await page.getByLabel("Confirmar nova senha", { exact: true }).fill(nextPassword);
+  await page.getByRole("button", { name: "Trocar senha e entrar novamente" }).click();
+  await expect(page.locator(".customer-password").getByRole("alert")).toContainText("A senha atual não confere.");
+  await page.getByLabel("Senha atual", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Trocar senha e entrar novamente" }).click();
+  await expect(page).toHaveURL(/\/conta\?senha=alterada$/);
+  await expect(page.getByText("Senha alterada. Entre novamente com a nova senha.", { exact: true })).toBeVisible();
+  await page.getByLabel("Seu e-mail", { exact: true }).fill(email);
+  await page.getByLabel("Sua senha", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Entrar na minha conta", exact: true }).click();
+  await expect(page.locator(".login-form").getByRole("alert")).toContainText("E-mail ou senha incorretos.");
+  await page.getByLabel("Sua senha", { exact: true }).fill(nextPassword);
+  await page.getByRole("button", { name: "Entrar na minha conta", exact: true }).click();
+  await expect(page.getByRole("tab", { name: "Segurança", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Abrir sacola, 1 itens", exact: true })).toBeVisible();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("tab", { name: "Segurança", exact: true })).toBeVisible();
+});

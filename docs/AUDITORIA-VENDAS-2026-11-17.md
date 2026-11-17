@@ -21,7 +21,7 @@ Revisão de 17/11/2026, São Paulo. Escopo: código, infraestrutura e fluxo de c
 
 ## Validação
 
-Compilação de produção, lint e TypeScript aprovados. Quinze grupos de testes isolados, incluindo a nova regressão de expiração, aprovados. Quatro testes de navegador desktop/celular aprovados e repetidos após a correção, novamente com aprovação. A identificação da publicação fica no relatório de entrega. Na produção anterior à atualização, passaram 23 páginas, 32 imagens, cabeçalhos e proteção de caminhos privados.
+Compilação de produção, lint e TypeScript aprovados. Quinze grupos de testes isolados, incluindo a nova regressão de expiração, aprovados. Seis cenários de navegador desktop/celular aprovados: quatro do fluxo de compra/SEO e dois adicionais de cadastro pela interface, retorno ao checkout, troca de senha, recusa da senha antiga, novo login e preservação da sacola. A identificação da publicação fica no relatório de entrega. Na produção anterior à atualização, passaram 23 páginas, 32 imagens, cabeçalhos e proteção de caminhos privados.
 
 Testes de pagamento usam bancos descartáveis e respostas simuladas. A conta/API Stripe live foi consultada sem movimentação financeira. Esta auditoria não comprova uma venda real liquidada nem uma entrega real do webhook de pagamento em produção.
 
