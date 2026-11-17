@@ -10,6 +10,10 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     ".next-genesis/**",
+    ".store/**",
+    ".react-bits-backup/**",
+    "playwright-report/**",
+    "test-results/**",
     "out/**",
     "output/**",
     "produtos/**",
