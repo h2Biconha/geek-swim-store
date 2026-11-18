@@ -1,12 +1,4 @@
+import Link from "next/link";
 import { merchant } from "@/data/merchant";
-
-export default function Footer() {
-  return (
-    <footer className="site-footer site-footer-minimal">
-      <div className="section-wrap">
-        <p>CNPJ {merchant.cnpj}</p>
-        <p>{merchant.neighborhood} · {merchant.city}</p>
-      </div>
-    </footer>
-  );
-}
+import { RESERVATION_ONLY, STRIPE_CHECKOUT } from "@/lib/commerce-mode";
+export default function Footer() { return <footer className="site-footer premium-footer"><div className="section-wrap"><div className="premium-footer-grid"><div><h2>GEEK SWIM</h2><p>Estilo gamer. Produção premium.</p><p>10 unidades criadas de cada peça.</p></div><nav aria-label="Informações e contato"><h2>Informações</h2><Link href="/politicas">Políticas</Link><Link href="/nossa-historia">Sobre a marca</Link><Link href="/atendimento">Contato e atendimento</Link><a href="https://www.instagram.com/geekswimstore/" target="_blank" rel="noopener noreferrer">Instagram · @geekswimstore ↗</a></nav><section className="footer-payments" aria-labelledby="footer-payment-title"><h2 id="footer-payment-title">Como pagar</h2><strong>{RESERVATION_ONLY ? "Consulte nossa equipe" : STRIPE_CHECKOUT ? "Cartão de crédito" : "Pix"}</strong><p>{RESERVATION_ONLY ? "Confirme as condições com o atendimento antes de pagar." : STRIPE_CHECKOUT ? "Pagamento seguro pela Stripe. Confira as opções ao finalizar." : "QR Code e Pix Copia e Cola ao finalizar seu pedido."}</p><Link href="/atendimento">Dúvidas sobre pagamento ↗</Link></section></div><p className="premium-footer-legal">CNPJ {merchant.cnpj} · {merchant.neighborhood} · {merchant.city}</p></div></footer>; }

@@ -6,6 +6,7 @@ import { products as seed, type Product } from "@/data/products";
 import { AccountError } from "./errors";
 import { catalogDatabase } from "./catalog-db";
 import { collectionTitles } from "@/data/collections";
+import { solarGallery } from "@/lib/solar-gallery";
 
 export type CatalogStatus = "draft" | "published" | "archived";
 export type ManagedProduct = Product & {
@@ -14,6 +15,9 @@ export type ManagedProduct = Product & {
   createdAt: number;
   updatedAt: number;
 };
+export function isStorefrontProduct(product: Product) {
+  return product.collectionSlug === "solar-mode" && Boolean(product.imageUrl) && !/miami|vice[ -]?city/i.test(`${product.name} ${product.slug}`);
+}
 export const CATALOG_TAG = "geek-swim-catalog";
 export async function readCatalog(
   includePrivate = false,
@@ -42,7 +46,7 @@ export const getCatalogProducts = cache(async (): Promise<Product[]> => {
   // One current catalog per render request. A process-wide cache could retain an
   // archived/not-found product after recovery and leak stale prices into the basket.
   await connection();
-  return (await readCatalog()).map(
+  return (await readCatalog()).filter(isStorefrontProduct).map(solarGallery).map(
     ({ status, version, createdAt, updatedAt, ...product }) => {
       void status;
       void version;

@@ -11,8 +11,8 @@ export default function Hero({ product }: { product?: Product }) {
     <div className="solar-hero-copy">
       <span className="gs-label"><i/> DROP 01 — SOLAR MODE</span>
       <p className="solar-hero-kicker">SUMMER BREAK / GEEK SWIM</p>
-      <h1 id="campaign-title">Seu universo.<br/><em>Em modo verão.</em></h1>
-      <p className="solar-hero-description">O repertório que você carrega, com a liberdade de uma pausa. Conheça a primeira peça da SOLAR MODE.</p>
+      <h1 id="campaign-title">Seu universo.<br/><em>Em edição limitada.</em></h1>
+      <p className="solar-hero-description">Estilo gamer, conforto e materiais premium. SOLAR MODE: apenas 10 unidades criadas de cada peça.</p>
       <div className="solar-hero-purchase"><span>OVERSIZED / LARANJA</span>{product && <strong>{productPrice(product)}</strong>}</div>
       <div className="solar-hero-actions"><Link href={href} className="button button-ink" data-track="hero:summer-break">Conhecer Summer Break <span aria-hidden="true">↗</span></Link><Link href="/colecoes/solar-mode" className="text-link">Explorar o Drop 01 ↗</Link></div>
       <div className="solar-hero-footer"><span>01 / A PRIMEIRA PEÇA</span><span>SEU REPERTÓRIO. SUA PRESENÇA.</span></div>

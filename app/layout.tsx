@@ -33,11 +33,11 @@ const bodyFont = localFont({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: "GEEK SWIM — SOLAR MODE & Essenciais",
+  title: "GEEK SWIM — Moda gamer premium | SOLAR MODE",
   description:
-    "Identidade geek, presença absoluta. Streetwear oversized, objetos de assinatura. Conheça o universo GEEK SWIM.",
+    "Moda gamer premium: estilo, conforto e exclusividade. SOLAR MODE com apenas 10 unidades produzidas de cada peça.",
   openGraph: {
-    title: "GEEK SWIM — SOLAR MODE & Essenciais",
+    title: "GEEK SWIM — Moda gamer premium | SOLAR MODE",
     description: "Vista sua identidade. Ocupe o seu espaço.",
     locale: "pt_BR",
     type: "website",

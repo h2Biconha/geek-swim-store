@@ -68,6 +68,9 @@ try {
   let cookie = setCookie.split(";")[0];
   const catalog = (await request("/api/admin/products", { cookie })).data.products;
   assert.equal(catalog.length, 16);
+  // Public storefront requires a product photo. Upload a real fixture before publishing.
+  const cover = await upload(await sharp({create:{width:24,height:32,channels:3,background:"#ff4d00"}}).png().toBuffer(), "image/png", cookie);
+  assert.equal(cover.response.status, 201);
   const body = { ...catalog[0], name: "Produto de Teste Admin", slug: "produto-teste-admin", description: "Descrição completa para testar o catálogo administrável.", collectionSlug: "solar-mode", fit: "oversized", tone: "Laranja", featuredRank: 1, imageKind: "mockup", priceCents: 12990, stock: 5, sizes: ["P", "M"], images: [], status: "draft" };
   const created = await request("/api/admin/products", { method: "POST", cookie, body }); assert.equal(created.response.status, 201);
   let product = created.data.product;
@@ -78,6 +81,7 @@ try {
   assert.ok(html.includes("Vamos encontrar"), "Rascunho não pode ser exibido como produto público.");
   assert.equal((await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie: customerCookie, body: { ...body, version: product.version } })).response.status, 401);
   assert.equal((await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, origin: "https://other.invalid", body: { ...body, version: product.version } })).response.status, 403);
+  body.images = [cover.data.url];
   const published = await request(`/api/admin/products/${product.id}`, { method: "PATCH", cookie, body: { ...body, version: product.version, status: "published" } });
   assert.equal(published.response.status, 200); product = published.data.product;
   html=await(await fetch(base+"/produto/produto-teste-admin",{cache:"no-store"})).text();

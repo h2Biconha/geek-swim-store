@@ -1,0 +1,116 @@
+{
+  "camiseta-oversized-summer-break-laranja": [
+    {
+      "index": 2,
+      "label": "Frente — camiseta",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/camiseta-oversized-summer-break-laranja/03-front.png"
+    },
+    {
+      "index": 3,
+      "label": "Costas — camiseta",
+      "view": "back",
+      "imageUrl": "/catalog/solar-mode/camiseta-oversized-summer-break-laranja/04-back.png"
+    }
+  ],
+  "camiseta-babylook-kawaii-heat-rosa": [
+    {
+      "index": 2,
+      "label": "Frente — camiseta",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/camiseta-babylook-kawaii-heat-rosa/03-front.png"
+    },
+    {
+      "index": 3,
+      "label": "Costas — camiseta",
+      "view": "back",
+      "imageUrl": "/catalog/solar-mode/camiseta-babylook-kawaii-heat-rosa/04-back.png"
+    }
+  ],
+  "short-praia": [
+    {
+      "index": 2,
+      "label": "Frente — short",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/short-praia/03-front.png"
+    },
+    {
+      "index": 3,
+      "label": "Costas — short",
+      "view": "back",
+      "imageUrl": "/catalog/solar-mode/short-praia/04-back.png"
+    }
+  ],
+  "oculos-de-sol": [
+    {
+      "index": 1,
+      "label": "Sol Âmbar — Óculos",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/oculos-de-sol/02-front.png"
+    },
+    {
+      "index": 3,
+      "label": "Azul Abissal — Óculos",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/oculos-de-sol/04-front.png"
+    },
+    {
+      "index": 5,
+      "label": "Aura Rosé — Óculos",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/oculos-de-sol/06-front.png"
+    }
+  ],
+  "camiseta-babylook-pink-energy-anya-salmao": [
+    {
+      "index": 0,
+      "label": "Frente — arte Pink Energy com Anya",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/camiseta-babylook-pink-energy-anya-salmao/01-front.webp"
+    },
+    {
+      "index": 1,
+      "label": "Costas lisas",
+      "view": "back",
+      "imageUrl": "/catalog/solar-mode/camiseta-babylook-pink-energy-anya-salmao/02-back.webp"
+    },
+    {
+      "index": 2,
+      "label": "Lateral esquerda",
+      "view": "fit",
+      "imageUrl": "/catalog/solar-mode/camiseta-babylook-pink-energy-anya-salmao/03-fit.webp"
+    },
+    {
+      "index": 3,
+      "label": "Lateral direita",
+      "view": "fit",
+      "imageUrl": "/catalog/solar-mode/camiseta-babylook-pink-energy-anya-salmao/04-fit.webp"
+    }
+  ],
+  "camiseta-heavy-oversized-jungle-heat-azul-marinho": [
+    {
+      "index": 2,
+      "label": "Frente — assinatura GEEKSWIM no peito esquerdo",
+      "view": "front",
+      "imageUrl": "/catalog/solar-mode/camiseta-heavy-oversized-jungle-heat-azul-marinho/03-front.webp"
+    },
+    {
+      "index": 3,
+      "label": "Costas — arte Jungle Heat",
+      "view": "back",
+      "imageUrl": "/catalog/solar-mode/camiseta-heavy-oversized-jungle-heat-azul-marinho/04-back.webp"
+    },
+    {
+      "index": 4,
+      "label": "Vista lateral",
+      "view": "fit",
+      "imageUrl": "/catalog/solar-mode/camiseta-heavy-oversized-jungle-heat-azul-marinho/05-fit.webp"
+    },
+    {
+      "index": 5,
+      "label": "Vista lateral oposta",
+      "view": "fit",
+      "imageUrl": "/catalog/solar-mode/camiseta-heavy-oversized-jungle-heat-azul-marinho/06-fit.webp"
+    }
+  ]
+}

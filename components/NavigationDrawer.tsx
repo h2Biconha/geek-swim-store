@@ -5,7 +5,7 @@ import Modal from "./Modal";
 
 const shopLinks=[
   {label:"Drop 01",href:"/colecoes/solar-mode",detail:"SOLAR MODE"},
-  {label:"Essenciais",href:"/colecoes/essenciais"},
+
   {label:"Masculino",href:"/departamento/masculino"},
   {label:"Feminino",href:"/departamento/feminino"},
   {label:"Infantil",href:"/departamento/infantil"},

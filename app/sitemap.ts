@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [
     "/",
     "/colecoes/solar-mode",
-    "/colecoes/essenciais",
+
     "/nossa-historia",
     "/atendimento",
     "/presentes",
