@@ -2016,7 +2016,54 @@ dialog.gallery-zoom { background: #fff; }
   .zoom-photo-navigation > button { width: 24px; }
 }
 
-.premium-footer{background:#111;color:#f7f5f0;padding:48px 0 32px}.premium-footer-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:32px}.premium-footer h2{font-size:18px;margin-bottom:16px}.premium-footer p{color:#d6d1c4;font-size:14px;line-height:1.8}.premium-footer a{display:block;width:fit-content;padding-block:12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}.footer-payments{padding:24px;border:1px solid #ff9b70}.footer-payments strong{font-size:26px;color:#ff9b70}.premium-footer-legal{margin-top:32px;padding-top:20px;border-top:1px solid #555}@media(max-width:700px){.premium-footer-grid{grid-template-columns:1fr}.premium-footer{padding-bottom:96px}}
+.premium-footer{background:#efede7;color:#171717;border-top:1px solid #d8d4ca;padding:0}
+.premium-footer-wrap{padding-top:54px}
+.premium-footer-main{display:grid;grid-template-columns:minmax(220px,1.45fr) repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);padding-bottom:46px}
+.premium-footer-brand .brand-logo{gap:10px}
+.premium-footer-brand .brand-logo-text{font-size:21px;letter-spacing:.12em}
+.premium-footer-brand>p{max-width:285px;margin:20px 0 0;color:#59574f;font-size:14px;line-height:1.7}
+.premium-footer-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.premium-footer-social a{display:inline-flex;align-items:center;min-height:38px;padding:8px 13px;border:1px solid #c9c4b9;border-radius:4px;color:#171717;font-size:12px;font-weight:600;text-decoration:none}
+.premium-footer h2{margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.premium-footer-nav ul,.premium-footer-trust ul{list-style:none;margin:0;padding:0}
+.premium-footer-nav li+li{margin-top:2px}
+.premium-footer-nav a{display:inline-flex;align-items:center;min-height:34px;padding:5px 0;color:#514f49;font-size:13px;line-height:1.45;text-decoration:none}
+.premium-footer a:hover{color:#b74311}
+.premium-footer a:focus-visible{outline:2px solid #b74311;outline-offset:4px}
+.premium-footer-assurance{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);padding:30px 0 32px;border-block:1px solid #d8d4ca}
+.premium-footer-assurance h2{margin-bottom:18px}
+.premium-footer-payment-brands{display:flex;flex-wrap:wrap;gap:8px}
+.premium-footer-payment-brand{display:grid;place-items:center;width:76px;height:48px;padding:6px;background:#fff;border:1px solid #e3dfd6;border-radius:5px}
+.premium-footer-payment-brand img{max-width:64px;max-height:32px;object-fit:contain}
+.premium-footer-payments>p{max-width:440px;margin:13px 0 0;color:#67645d;font-size:11px;line-height:1.7}
+.premium-footer-trust ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.premium-footer-trust li{display:flex;align-items:flex-start;gap:9px;color:#383630;font-size:12px;line-height:1.5}
+.premium-footer-trust svg{width:18px;height:18px;flex:none;color:#c44b1b}
+.premium-footer-about{padding:26px 0 24px;text-align:center}
+.premium-footer-about p{max-width:920px;margin:0 auto;color:#59574f;font-size:12px;line-height:1.75}
+.premium-footer-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;padding:17px 0 28px;border-top:1px solid #d8d4ca;text-align:center}
+.premium-footer-legal p{margin:0;color:#6c6961;font-size:10px;line-height:1.5}
+@media(max-width:1000px){
+ .premium-footer-main{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+ .premium-footer-brand{grid-column:1/-1}
+ .premium-footer-brand>p{max-width:none}
+ .premium-footer-trust ul{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:600px){
+ .premium-footer-wrap{padding-top:36px}
+ .premium-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;padding-bottom:32px}
+ .premium-footer-brand{grid-column:1/-1}
+ .premium-footer-brand .brand-logo-text{font-size:18px}
+ .premium-footer-brand>p{margin-top:14px;font-size:13px}
+ .premium-footer-social{margin-top:16px}
+ .premium-footer-nav h2{margin-bottom:10px}
+ .premium-footer-nav a{min-height:36px;font-size:12px}
+ .premium-footer-assurance{grid-template-columns:1fr;gap:28px;padding:27px 0}
+ .premium-footer-payment-brand{width:68px;height:46px}
+ .premium-footer-trust ul{grid-template-columns:1fr;gap:12px}
+ .premium-footer-about{text-align:left;padding:23px 0}
+ .premium-footer-legal{justify-content:flex-start;text-align:left;padding:18px 0 calc(88px + env(safe-area-inset-bottom))}
+}
 
 /* Solar Mode campaign: controlled scale, complete garment, premium contrast. */
 .solar-hero-premium{margin-block:28px 12px;padding:0;gap:0;background:#171b20;color:#f7f5f0;overflow:hidden;border-radius:4px;grid-template-columns:1fr 1fr}
