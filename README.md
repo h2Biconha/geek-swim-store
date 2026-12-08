@@ -1,31 +1,39 @@
-# geek-swim-store
+# Geek Swim — protótipo de loja
 
-Loja Geek Swim com Next.js App Router, TypeScript, Tailwind CSS, ESLint e lucide-react.
+Protótipo inicial de uma vitrine para a marca Geek Swim. A página atual apresenta uma tela de abertura; este repositório não contém ainda um fluxo de compra implementado.
 
-## Desenvolvimento
+## Tecnologias
 
-Requer Node.js 20.9 ou superior e npm instalado.
+- Next.js 16 com App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Lucide React
 
-```bash
+## Executar localmente
+
+Requisitos: Node.js 20.9 ou superior e npm.
+
+```sh
 npm install
 npm run dev
 ```
 
-Abra http://localhost:3000.
+Abra [http://localhost:3000](http://localhost:3000).
 
-## Verificação
+## Verificar
 
-```bash
+```sh
 npm run lint
 npm run build
 ```
 
-## Estrutura
+## Organização
 
-- `app/`: rotas, layout e estilos globais.
-- `components/`: logo, navbar, footer e cards.
-- `data/`: catálogo de produtos e textos da marca.
-- `context/`: estado do carrinho de compras.
-- `public/images/`: imagens de roupas e produtos.
+- `app/`: rotas, layout e estilos globais
+- `components/`: componentes de interface
+- `context/`: estado compartilhado
+- `data/`: conteúdo do catálogo
+- `public/images/`: imagens
 
-O alias `@/*` aponta para a raiz do projeto.
+O projeto principal da loja Geek Swim, com documentação e funcionalidades ampliadas, está em [geek-swin-frontend](https://github.com/h2Biconha/geek-swin-frontend).
